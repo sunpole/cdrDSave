@@ -2,6 +2,21 @@
 
 > Проект разработан с помощью ИИ: **DeepSeek V4.1 Flash 1214** (усилие для этой сессии не зафиксировано). Подробности — в [CREDITS.md](CREDITS.md).
 
+## 0.2.1 — 2026-12-23
+
+### Исправлено
+
+- **Иконка приложения заменена на уникальную.** В `assets/app.ico` (9 размеров), `assets/app-40.png`, `assets/app-64.png` была универсальная синяя иконка «стрелка вниз» из первой версии `cdr-downgrade`; она совпадает/похожа на иконку старой программы для библиотеки видео. Новая иконка cdrDSave: синий скруглённый квадрат, белая страница CDR с загнутым углом и надписью `CDR`, синий бейдж сохранения со стрелкой вниз. Обновлены `cdrDSave.exe` (пересобран с новой иконкой: 53 760 Б, SHA-256 `6015FC827E81D6384FE7F075217518375DBE88B66C2ABCA329E7A82417A48691`), ярлык `C:\Users\akits\Tools\cdrDSave.lnk` → `cdrDSave.exe`, заголовок/панель задач GUI, окно обновлений, скриншоты и social preview.
+- Версия **0.2.1** в `VERSION.txt`, `package.json`, README, бейджах и шаблоне issue; npm-пакет `cdrdsave@0.2.1` подготовлен, публикация по-прежнему ждёт подтверждения OTP владельцем (EOTP).
+- Новые скриншоты: сохранение v27.3 → v19 за 10,5 с, новая иконка в заголовке и шапке; ready-скриншот и social preview пересняты.
+
+### Проверки
+
+- `python -m unittest discover -s tests -v` — **10/10 PASS**; `python -m py_compile src\cdrdsave.py src\cdrdsave_update.py gui\cdrdsave_gui.pyw` — OK; `node --check bin\cdrdsave.mjs` — OK.
+- `scripts/build-launcher.ps1` — PASS (53 760 Б, SHA-256 `6015FC827E81D6384FE7F075217518375DBE88B66C2ABCA329E7A82417A48691`); `cdrDSave.exe` запускает GUI с новой иконкой; новый ICO читается (16–256 px), Tk `iconbitmap` и ресурс exe используют новую иконку.
+- Обновления: git-клон `up_to_date` 0.2.1 после push; npm-канал до публикации — E404; `npm pack --dry-run` — 27 файлов; установка `npm install -g github:sunpole/cdrDSave` обновлена до 0.2.1.
+- GitHub Actions не используются; секреты не затрагивались. Ограничения 0.2.0 остаются в силе; независимая приёмка, Windows 10, масштаб 125–150%, контролируемый отказ CorelDRAW и публикация npm (EOTP) — UNKNOWN.
+
 ## 0.2.0 — 2026-12-23
 
 ### Структура и запускатор
