@@ -2,8 +2,8 @@
 
 ## Состояние на 23.12.2026 (версия 0.2.2)
 
-- Проект: **063_cdrDSave** (`E:\!CODE_CLUB\2026\063_cdrDSave`), GitHub `sunpole/cdrDSave` (**PRIVATE**), ветка `main`.
-  Старые `C:\Users\akits\Tools\cdr-downgrade` и `CDR Downgrade.lnk` — резерв, не удалялись.
+- Проект: **063_cdrDSave** (`C:\Tools\063_cdrDSave`), GitHub `sunpole/cdrDSave` (**PRIVATE**), ветка `main`.
+  Старые `%USERPROFILE%\Tools\cdr-downgrade` и `CDR Downgrade.lnk` — резерв, не удалялись.
 - Версия **0.2.2** (`VERSION.txt`, `package.json`), лицензия MIT, бренд `cdrDSave`.
 - **Иконка и панель задач:** уникальная иконка — синий скруглённый квадрат, белая страница CDR с загнутым углом и надписью `CDR`, синий бейдж сохранения.
   Заменила универсальную синюю стрелку вниз из 0.1.0. `assets/app.ico` 44 556 Б (9 размеров 16–256, SHA-256 `0CD6EA324D5E1C8275B86197C8D0DC360B75BA1F8F7A86B075B837771CC85D1C`),
@@ -12,11 +12,11 @@
   - `src/cdrdsave.py` — движок/CLI; `src/cdrdsave_update.py` — обновления (git fast-forward GitHub / npm / ссылка; сеть только по явному действию, токены не хранятся);
   - `gui/cdrdsave_gui.pyw` — тёмная Tkinter-оболочка (прогресс 0–100%, 10 файлов, журнал, кнопка «Обновления»);
   - `bin/cdrdsave.mjs` — npm CLI (`cdrdsave`, `convert`, `update`, `--version`, `--help`; Node >=18, только встроенные модули);
-  - `scripts/install.ps1` — ярлык `C:\Users\akits\Tools\cdrDSave.lnk` → `cdrDSave.exe`;
+  - `scripts/install.ps1` — ярлык `%USERPROFILE%\Tools\cdrDSave.lnk` → `cdrDSave.exe`;
   - `tests/test_cdrdsave.py` — 10 тестов; `docs/ROADMAP.md` — отложенные планы; `demo/` и `__pycache__/` — локальные, в `.gitignore`.
 - **npm:** `cdrdsave@0.2.2` подготовлен (27 файлов); `npm whoami` = `sunpole`, имя свободно.
   `npm publish` 0.2.0 остановлен **EOTP** — нужно подтверждение одноразового пароля владельцем; для 0.2.1/0.2.2 публикация не повторялась до подтверждения.
-  До публикации работает `npm install -g github:sunpole/cdrDSave` — глобально в `C:\Users\akits\AppData\Roaming\npm` (`cdrdsave.cmd`); npm-канал у npm-установки возвращает E404.
+  До публикации работает `npm install -g github:sunpole/cdrDSave` — глобально в `%USERPROFILE%\AppData\Roaming\npm` (`cdrdsave.cmd`); npm-канал у npm-установки возвращает E404.
   После публикации проверить `npm view cdrdsave version` → 0.2.2, `npm install -g cdrdsave@0.2.2`, `cdrdsave update --check` → `up_to_date`, обновить npm-бейдж README и запись в CHANGELOG/VERIFICATION.
 - **Отложенные планы:** `docs/ROADMAP.md` (записаны 23.12.2026 по решению владельца) — открытый доступ для всех (публичные GitHub/npm), поддержка любой установленной версии CorelDRAW, единый централизованный установщик «сначала зависимости, потом клиент», winget/автономный клиент. **Не начинать в декабре 2026**; вернуться по отдельному решению владельца.
 - **Проверки 23.12.2026:**

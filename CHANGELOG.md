@@ -23,7 +23,7 @@
 
 ### Исправлено
 
-- **Иконка приложения заменена на уникальную.** В `assets/app.ico` (9 размеров), `assets/app-40.png`, `assets/app-64.png` была универсальная синяя иконка «стрелка вниз» из первой версии `cdr-downgrade`; она совпадает/похожа на иконку старой программы для библиотеки видео. Новая иконка cdrDSave: синий скруглённый квадрат, белая страница CDR с загнутым углом и надписью `CDR`, синий бейдж сохранения со стрелкой вниз. Обновлены `cdrDSave.exe` (пересобран с новой иконкой: 53 760 Б, SHA-256 `6015FC827E81D6384FE7F075217518375DBE88B66C2ABCA329E7A82417A48691`), ярлык `C:\Users\akits\Tools\cdrDSave.lnk` → `cdrDSave.exe`, заголовок/панель задач GUI, окно обновлений, скриншоты и social preview.
+- **Иконка приложения заменена на уникальную.** В `assets/app.ico` (9 размеров), `assets/app-40.png`, `assets/app-64.png` была универсальная синяя иконка «стрелка вниз» из первой версии `cdr-downgrade`; она совпадает/похожа на иконку старой программы для библиотеки видео. Новая иконка cdrDSave: синий скруглённый квадрат, белая страница CDR с загнутым углом и надписью `CDR`, синий бейдж сохранения со стрелкой вниз. Обновлены `cdrDSave.exe` (пересобран с новой иконкой: 53 760 Б, SHA-256 `6015FC827E81D6384FE7F075217518375DBE88B66C2ABCA329E7A82417A48691`), ярлык `%USERPROFILE%\Tools\cdrDSave.lnk` → `cdrDSave.exe`, заголовок/панель задач GUI, окно обновлений, скриншоты и social preview.
 - Версия **0.2.1** в `VERSION.txt`, `package.json`, README, бейджах и шаблоне issue; npm-пакет `cdrdsave@0.2.1` подготовлен, публикация по-прежнему ждёт подтверждения OTP владельцем (EOTP).
 - Новые скриншоты: сохранение v27.3 → v19 за 10,5 с, новая иконка в заголовке и шапке; ready-скриншот и social preview пересняты.
 
@@ -70,7 +70,7 @@
 - GUI-сценарий: 8 групп PASS (v19, 0→100%, 10 последних файлов, журнал); визуально проверены новые скриншоты и кнопка «Обновления».
 - Запускатор: `cdrDSave.exe` → GUI через `pythonw.exe` без консоли — PASS; `cdrDSave.exe --update` → окно обновлений — PASS.
 - Обновления: git-клон — `--check`/`--apply` на актуальном `main` → `up_to_date` (0.2.0); git-логика «available → fast-forward» проверена на временном локальном remote: клон 0.2.0 (detached) → `--check` вернул `update_available` (код 10), `--apply` выполнил fast-forward до 0.2.1 (код 0).
-- npm: `npm pack --dry-run` — 27 файлов; установка tarball в чистый префикс, `cdrdsave --version`/`--help`/`convert` — PASS; `npm install -g github:sunpole/cdrDSave` — PASS (временно в чистый префикс и глобально в `C:\Users\akits\AppData\Roaming\npm`, `cdrdsave --version` → 0.2.0); публикация в registry — **EOTP, ожидает подтверждения владельца**; `cdrdsave update --check` до публикации корректно сообщает E404.
+- npm: `npm pack --dry-run` — 27 файлов; установка tarball в чистый префикс, `cdrdsave --version`/`--help`/`convert` — PASS; `npm install -g github:sunpole/cdrDSave` — PASS (временно в чистый префикс и глобально в `%USERPROFILE%\AppData\Roaming\npm`, `cdrdsave --version` → 0.2.0); публикация в registry — **EOTP, ожидает подтверждения владельца**; `cdrdsave update --check` до публикации корректно сообщает E404.
 - GitHub Actions не используются; секреты не затрагивались.
 
 ### Ограничения
@@ -92,10 +92,10 @@
 
 ### Оформление проекта
 
-- Проект зарегистрирован как **063_cdrDSave** (`E:\!CODE_CLUB\2026\063_cdrDSave`), приватный GitHub `sunpole/cdrDSave`, ветка `main`.
+- Проект зарегистрирован как **063_cdrDSave** (`C:\Tools\063_cdrDSave`), приватный GitHub `sunpole/cdrDSave`, ветка `main`.
 - Оформление в едином стиле проектов 057–060: двуязычный README с бейджами и скриншотами, `LICENSE` (MIT), `CREDITS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `VERSION.txt`, `.gitattributes`, шаблоны `.github/` (issue forms и PR), `docs/VERIFICATION.md`, социальный превью `docs/assets/cdrdsave-social.png`.
 - Добавлены локальный установщик ярлыка `scripts/install.ps1` (проверяет Python 3.10+, `pythonw.exe` и COM `CorelDRAW.Application.25`, создаёт `%USERPROFILE%\Tools\cdrDSave.lnk`, не копирует файлы и не требует прав администратора) и модульные тесты `tests/test_cdrdsave.py` на синтетических RIFF/ZIP-данных (без CorelDRAW).
-- Исходная папка `C:\Users\akits\Tools\cdr-downgrade` и старый ярлык `CDR Downgrade.lnk` оставлены резервом и не удалялись.
+- Исходная папка `%USERPROFILE%\Tools\cdr-downgrade` и старый ярлык `CDR Downgrade.lnk` оставлены резервом и не удалялись.
 
 ### Проверки
 

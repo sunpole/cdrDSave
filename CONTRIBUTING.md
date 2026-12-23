@@ -67,7 +67,7 @@ cdrdsave convert "C:\path\sample.cdr" 24 -o "C:\path\out.cdr"
   `bin/`, `scripts/` and tests in `tests/`; do not move Python/PowerShell scripts back into the root.
 - Keep the runtime dependency-free: Python standard library + Tkinter, PowerShell, locally installed CorelDRAW COM; Node.js built-ins
   only in `bin/cdrdsave.mjs`; the launcher uses C# 5 and .NET Framework 4.x only. No new Python packages, npm dependencies, or GitHub Actions.
-- Never touch `AI\private`, `.env`, tokens, passwords, git/npm credential files, or private files. History
+- Never touch private directories, `.env` files, tokens, passwords, git/npm credential files, or private files. History
   (`%APPDATA%\cdrdsave\settings.json`) stores only file paths and the last target version; the journal does not include document contents.
 - Do not overwrite the source CDR. The original file must stay byte-for-byte unchanged; outputs are written only to the chosen path
   and, with confirmation, overwrite an existing output file.
