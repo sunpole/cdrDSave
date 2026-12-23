@@ -21,7 +21,7 @@
 
 ### Терминал и npm
 
-- Добавлен npm-пакет **`cdrdsave@0.2.0`** (`package.json`, `bin/cdrdsave.mjs`, Node.js >=18, `"os": ["win32"]`, без runtime-зависимостей; 27 файлов в tarball).
+- Добавлен npm-пакет **`cdrdsave@0.2.0`** (`package.json`, `bin/cdrdsave.mjs`, Node.js >=18, `"os": ["win32"]`, без runtime-зависимостей; 27 файлов в tarball). Публикация в registry подготовлена, но `npm publish` вернул **EOTP** (нужно подтверждение в браузере владельцем); установка из GitHub работает сейчас — `npm install -g github:sunpole/cdrDSave` (проверено, установлено глобально).
 - Команды: `cdrdsave` (GUI без консоли), `cdrdsave gui`, `cdrdsave convert <file.cdr> <version> [-o <out>] [--force]`, `cdrdsave <file.cdr> <version>`, `cdrdsave update [--check] [--json] [--gui]`, `cdrdsave --version`, `cdrdsave --help`.
 - Python CLI остаётся доступен напрямую: `python src\cdrdsave.py ...`; GUI — `pythonw gui\cdrdsave_gui.pyw`.
 
@@ -37,15 +37,15 @@
 - CLI через npm-шим: `cdrdsave convert SUMMIT_240х330х100.cdr 24 -o <temp>` — PASS (24 740 Б, 1 страница, 27 объектов, повторно открыт в CorelDRAW 25); Python CLI v16 — PASS (22 876 Б).
 - GUI-сценарий: 8 групп PASS (v19, 0→100%, 10 последних файлов, журнал); визуально проверены новые скриншоты и кнопка «Обновления».
 - Запускатор: `cdrDSave.exe` → GUI через `pythonw.exe` без консоли — PASS; `cdrDSave.exe --update` → окно обновлений — PASS.
-- Обновления: git-клон — `--check`/`--apply` на актуальном `main` → `up_to_date` (0.2.0); git-логика «available → fast-forward» проверена на временном локальном remote (0.2.0 → 0.2.1); npm-канал — см. `docs/VERIFICATION.md`.
-- npm: `npm pack --dry-run` — 27 файлов (~493 КБ); установка tarball в чистый префикс и `cdrdsave --version`/`--help`/`convert` — PASS.
+- Обновления: git-клон — `--check`/`--apply` на актуальном `main` → `up_to_date` (0.2.0); git-логика «available → fast-forward» проверена на временном локальном remote: клон 0.2.0 (detached) → `--check` вернул `update_available` (код 10), `--apply` выполнил fast-forward до 0.2.1 (код 0).
+- npm: `npm pack --dry-run` — 27 файлов; установка tarball в чистый префикс, `cdrdsave --version`/`--help`/`convert` — PASS; `npm install -g github:sunpole/cdrDSave` — PASS (временно в чистый префикс и глобально в `C:\Users\akits\AppData\Roaming\npm`, `cdrdsave --version` → 0.2.0); публикация в registry — **EOTP, ожидает подтверждения владельца**; `cdrdsave update --check` до публикации корректно сообщает E404.
 - GitHub Actions не используются; секреты не затрагивались.
 
 ### Ограничения
 
 - Подмена версии неофициальна: сложные макеты v27+ могут не открыться или потерять оформление; гарантированно — только CorelDRAW не ниже исходной версии.
 - Запускатор не подписан (возможно предупреждение SmartScreen при скачивании из сети) и требует установленного Python 3.10+ (это не встроенный Python).
-- Применение обновления на реальном изменённом GitHub-репозитории, независимая приёмка, Windows 10, масштаб 125–150% и контролируемый отказ CorelDRAW — UNKNOWN.
+- Применение обновления на реальном изменённом GitHub-репозитории, публикация npm (EOTP), независимая приёмка, Windows 10, масштаб 125–150% и контролируемый отказ CorelDRAW — UNKNOWN.
 
 ## 0.1.0 — 2026-12-23
 
