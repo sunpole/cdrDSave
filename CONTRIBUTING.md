@@ -62,6 +62,7 @@ cdrdsave convert "C:\path\sample.cdr" 24 -o "C:\path\out.cdr"
 
 ## Structure rules
 
+- Deferred roadmap is in [docs/ROADMAP.md](docs/ROADMAP.md) (public access, any CorelDRAW version, unified dependencies-first installer). Do not start those works without the owner's decision; they are scheduled for after December 2026.
 - Keep the project root clean: user-facing launcher `cdrDSave.exe`, `package.json`, docs and folders. Put code in `src/`, `gui/`,
   `bin/`, `scripts/` and tests in `tests/`; do not move Python/PowerShell scripts back into the root.
 - Keep the runtime dependency-free: Python standard library + Tkinter, PowerShell, locally installed CorelDRAW COM; Node.js built-ins

@@ -75,7 +75,7 @@ cd cdrDSave
 
 Double-click **`cdrDSave.exe`** in the project root (or the shortcut). The launcher starts the GUI through `pythonw.exe` without a
 console window. `cdrDSave.exe --update` opens the updater dialog; `cdrDSave.exe --version` and `--help` show a short message box.
-The launcher is a 36 KB C# WinExe built from source — Python 3.10+ and CorelDRAW 25 are still required.
+The launcher is a 54 KB C# WinExe built from source — Python 3.10+ and CorelDRAW 25 are still required.
 
 To rebuild the launcher from source:
 
@@ -147,7 +147,7 @@ cdrDSave to load the new version. A GitHub token with repo access is needed for 
 
 ## Features
 
-- **Launcher exe:** `cdrDSave.exe` (WinExe, ~36 KB, icon/title, no console) — double-click opens the GUI; `--update` opens the updater;
+- **Launcher exe:** `cdrDSave.exe` (WinExe, ~54 KB, icon/title, no console) — double-click opens the GUI; `--update` opens the updater;
   `--version` / `--help` show message boxes; source in `scripts/launcher/Program.cs`, built with the .NET Framework 4.x `csc.exe`.
 - **npm CLI:** `cdrdsave` (Node ESM wrapper, zero third-party dependencies) with `gui`, `convert`, direct `<file.cdr> <version>`,
   `update [--check|--gui]`, `--version`, `--help`; works from a terminal or via `npx`.
@@ -213,7 +213,7 @@ node --check bin\cdrdsave.mjs
 npm pack --dry-run
 ```
 
-Current local result: **10/10 unit tests PASS**; `py_compile` OK; `node --check` OK; `npm pack` produces 27 files (~507 KB).
+Current local result: **10/10 unit tests PASS**; `py_compile` OK; `node --check` OK; `npm pack` produces 27 files (~590 KB).
 Full conversion checks require CorelDRAW 25 on the same PC:
 
 ```powershell
@@ -243,6 +243,7 @@ The root stays clean: the only executable is the launcher, while every script li
 | `scripts/install.ps1` | Local shortcut installer/remover with Python and CorelDRAW COM checks; points the shortcut to `cdrDSave.exe` |
 | `tests/test_cdrdsave.py` | 10 unit tests on synthetic RIFF/ZIP data + updater helpers (no CorelDRAW, no network) |
 | `docs/VERIFICATION.md` | Verification record: what was checked, limits, how to repeat |
+| `docs/ROADMAP.md` | Deferred plans (not December 2026): public access, any CorelDRAW version, unified dependencies-first installer; open questions |
 | `docs/assets/` | GUI screenshots (`cdrdsave-overview-dark.png`, `cdrdsave-ready-dark.png`) and social preview (`cdrdsave-social.png`) |
 | `.github/` | Issue forms and pull request template |
 | `README.md`, `CHANGELOG.md`, `VERSION.txt`, `LICENSE`, `CREDITS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | Documentation and project policies |
@@ -328,7 +329,7 @@ cd cdrDSave
 
 Двойной щелчок по **`cdrDSave.exe`** в корне (или по ярлыку) открывает GUI через `pythonw.exe` без окна консоли.
 `cdrDSave.exe --update` открывает окно обновлений; `--version` и `--help` показывают короткое сообщение. Запускатор — C# WinExe
-(~36 КБ), собранный из исходника; Python 3.10+ и CorelDRAW 25 всё ещё нужны. Пересборка: `.\scripts\build-launcher.ps1`.
+(~54 КБ), собранный из исходника; Python 3.10+ и CorelDRAW 25 всё ещё нужны. Пересборка: `.\scripts\build-launcher.ps1`.
 Другой путь ярлыка: `.\scripts\install.ps1 -ShortcutPath "$env:USERPROFILE\Desktop\cdrDSave.lnk"`.
 
 **Вариант B — npm/GitHub и терминал:**
@@ -387,7 +388,7 @@ cdrDSave. Для канала git к приватному репозиторию
 
 ## Возможности
 
-- **Запускатор exe:** `cdrDSave.exe` (WinExe ~36 КБ, иконка, без консоли): двойной щелчок — GUI, `--update` — окно обновлений,
+- **Запускатор exe:** `cdrDSave.exe` (WinExe ~54 КБ, иконка, без консоли): двойной щелчок — GUI, `--update` — окно обновлений,
   `--version`/`--help` — сообщения; исходник `scripts/launcher/Program.cs`, сборка встроенным .NET Framework 4.x `csc.exe`.
 - **npm CLI:** `cdrdsave` (Node ESM-обёртка без сторонних зависимостей): `gui`, `convert`, напрямую `<file.cdr> <version>`,
   `update [--check|--gui]`, `--version`, `--help`.
@@ -452,7 +453,7 @@ node --check bin\cdrdsave.mjs
 npm pack --dry-run
 ```
 
-Текущий локальный результат: **10/10 модульных тестов PASS**; `py_compile` OK; `node --check` OK; `npm pack` — 27 файлов (~507 КБ).
+Текущий локальный результат: **10/10 модульных тестов PASS**; `py_compile` OK; `node --check` OK; `npm pack` — 27 файлов (~590 КБ).
 Полные проверки конвертации требуют CorelDRAW 25:
 
 ```powershell
@@ -482,6 +483,7 @@ GitHub Actions намеренно не используются — провер
 | `scripts/install.ps1` | Локальный установщик/удалятор ярлыка с проверкой Python и COM CorelDRAW; ярлык ведёт на `cdrDSave.exe` |
 | `tests/test_cdrdsave.py` | 10 модульных тестов на синтетических RIFF/ZIP-данных и помощниках обновлений (без CorelDRAW и сети) |
 | `docs/VERIFICATION.md` | Запись о проверках: что проверено, ограничения, как повторить |
+| `docs/ROADMAP.md` | Отложенные планы (не декабрь 2026): открытый доступ, любая версия CorelDRAW, единый установщик «сначала зависимости, потом клиент»; открытые вопросы |
 | `docs/assets/` | Скриншоты GUI (`cdrdsave-overview-dark.png`, `cdrdsave-ready-dark.png`) и социальный превью (`cdrdsave-social.png`) |
 | `.github/` | Формы issue и шаблон pull request |
 | `README.md`, `CHANGELOG.md`, `VERSION.txt`, `LICENSE`, `CREDITS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | Документация и правила проекта |

@@ -26,7 +26,7 @@
   - CLI через npm-шим v24 — PASS (24 740 Б, 1 страница, 27 объектов, повторное открытие); Python CLI v16 — PASS (22 876 Б);
   - updater git `up_to_date` 0.2.2; локальный тестовый remote `update_available` 0.2.0→0.2.1 → `--apply` PASS; npm до публикации — E404;
   - `scripts/install.ps1 -ShortcutPath <temp>` — PASS; GitHub Actions не используются, секреты не затрагивались.
-- **Базы/реестры:** `PROJECTS.md` (063, 36 файлов, версия 0.2.2, следующий свободный — 064), `MIGRATION_MAP.md`, `ACTIVE_WORK.md`; PR #23 (uMigration), #18 (uDesign), #6 (uAIMap) открыты (не сливать без решения владельца).
+- **Базы/реестры:** `PROJECTS.md` (063, 37 файлов, версия 0.2.2, следующий свободный — 064), `MIGRATION_MAP.md`, `ACTIVE_WORK.md`; PR #23 (uMigration), #18 (uDesign), #6 (uAIMap) открыты (не сливать без решения владельца).
 
 ## Что осталось / ограничения
 

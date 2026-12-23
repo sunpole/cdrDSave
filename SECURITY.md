@@ -21,7 +21,7 @@ Never include real CDR files containing confidential artwork, customer data or p
 other secrets (including git credential-helper output or npm auth configuration). The maintainer aims to acknowledge reports within
 7 days and to publish a fix and advisory once an issue is confirmed.
 
-## Surface (0.2.0)
+## Surface (0.2.2)
 
 - cdrDSave is a local Windows desktop utility, launcher, and CLI. The engine and GUI make **no network calls** during normal use and
   collect **no telemetry**.
