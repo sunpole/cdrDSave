@@ -1,0 +1,101 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please do not attach confidential CDR files, customer artwork, fonts, tokens, passwords, or screenshots with personal data. Describe the document structure or prepare a minimal synthetic example. Redact local paths if they are sensitive.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Include the expected and actual behavior, the exact error text, and the stage shown in the GUI progress bar (if any).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a CDR v27 document with ...
+        2. Select target version 19 (or run python cdrdsave.py ...)
+        3. Wait for completion and see ...
+    validations:
+      required: true
+  - type: input
+    id: cdrdsave-version
+    attributes:
+      label: cdrDSave version or commit
+      placeholder: "0.1.0 or commit hash"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2 / Windows 10 22H2 ..."
+    validations:
+      required: true
+  - type: input
+    id: coreldraw-version
+    attributes:
+      label: CorelDRAW version
+      description: Installed CorelDRAW version; cdrDSave currently uses CorelDRAW 25 (2024).
+      placeholder: "CorelDRAW 2024 25.2.1.313"
+    validations:
+      required: true
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "3.14.10"
+    validations:
+      required: true
+  - type: dropdown
+    id: launch-method
+    attributes:
+      label: How was cdrDSave started?
+      options:
+        - GUI via pythonw (cdrdsave_gui.pyw or shortcut created by scripts/install.ps1)
+        - CLI (python cdrdsave.py ...)
+        - Other / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: versions
+    attributes:
+      label: Source -> target CDR version
+      options:
+        - v27+ -> 24
+        - v27+ -> 19
+        - v27+ -> 16
+        - v27+ -> other (specify in the description)
+        - Source version is older than 27 / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: document
+    attributes:
+      label: Document details (no confidential files)
+      description: Number of pages, approximate number of objects, text/curves/bitmaps/effects/tables, fonts, and whether the file opens in CorelDRAW 25 only after patch or not at all.
+    validations:
+      required: false
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal text (redacted)
+      description: Open the "Журнал" window in cdrDSave or run the CLI and paste the steps. Remove personal paths, file names, and any confidential data before posting.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed all secrets, private artwork, personal paths, and confidential data from what I posted.
+          required: true
+        - label: I understand that version-marker substitution is unofficial and complex v27+ files may not be fully compatible with older CorelDRAW versions.
+          required: true
