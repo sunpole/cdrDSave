@@ -27,7 +27,7 @@ body:
     id: cdrdsave-version
     attributes:
       label: cdrDSave version or commit
-      placeholder: "0.2.1 or commit hash"
+      placeholder: "0.2.2 or commit hash"
     validations:
       required: true
   - type: input

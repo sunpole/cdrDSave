@@ -7,6 +7,7 @@
 
 - `README.md` — как пользоваться (GUI, `cdrDSave.exe`, npm `cdrdsave`, обновления) и структура.
 - `CONTINUE_HERE.md` — текущее состояние, проверки, что осталось.
+- `docs/ROADMAP.md` — отложенные планы: публичный доступ, любые версии CorelDRAW, единый установщик «сначала зависимости, потом клиент». Не начинать без решения владельца (не декабрь 2026).
 - `CHANGELOG.md`, `VERSION.txt`, `docs/VERIFICATION.md` — версия, история, доказательства проверок.
 - `SECURITY.md`, `CONTRIBUTING.md`, `CREDITS.md`.
 
@@ -19,6 +20,7 @@
   тесты — `tests/test_cdrdsave.py`.
 - **Запускатор:** `cdrDSave.exe` запускает GUI через `pythonw.exe` без консоли, `--update` — окно обновлений, `--version`/`--help` — сообщения.
   Пересборка после правок `Program.cs`: `./scripts/build-launcher.ps1`.
+- **AppUserModelID (не удалять):** GUI перед `tk.Tk()` задаёт `SetCurrentProcessExplicitAppUserModelID("Sunpole.cdrDSave")`, окно обновлений — `Sunpole.cdrDSave.Updater`; без этого Windows группирует `pythonw.exe` под чужим закреплённым ярлыком и показывает чужую иконку в панели задач.
 - **npm:** `cdrdsave` (Node ESM, только встроенные модули, `"os": ["win32"]`, Node >=18): `gui`, `convert`, напрямую `<file.cdr> <version>`,
   `update [--check|--json|--gui]`, `--version`, `--help`. Публикация — только по решению владельца; версия в `package.json` = `VERSION.txt`.
 - **Обновления:** сеть только по явному действию; git-клон — `fetch` + `merge --ff-only` (при грязном дереве/расхождении отказ);

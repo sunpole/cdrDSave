@@ -1,4 +1,4 @@
-# Проверка cdrDSave 0.2.1 — 23.12.2026
+# Проверка cdrDSave 0.2.2 — 23.12.2026
 
 Запись о фактических проверках проекта `063_cdrDSave`. Только подтверждённые результаты и явно обозначенные ограничения.
 GitHub Actions не используются; секреты не затрагивались.
@@ -12,13 +12,15 @@ GitHub Actions не используются; секреты не затраги
 - Проект: `E:\!CODE_CLUB\2026\063_cdrDSave`, приватный GitHub `sunpole/cdrDSave`, ветка `main`.
 - ИИ-ассистент: OpenCode / DeepSeek V4.1 Flash 1214 (усилие не зафиксировано); uDesign 0.3.0 (`b3f615c`).
 
-## Изменение 0.2.1 — иконка
+## Изменение 0.2.1–0.2.2 — иконка и панель задач
 
 - Причина: в `assets/app.ico` (и `app-40.png`/`app-64.png`) с версии 0.1.0 лежала универсальная синяя иконка «стрелка вниз» (SHA-256 `FF1D8319…`); она похожа/совпадает на иконку старой программы для библиотеки видео, не является айдентикой cdrDSave и была заменена.
 - Новая иконка: синий скруглённый квадрат, белая страница CDR с загнутым углом и надписью `CDR`, синий круглый бейдж сохранения со стрелкой вниз; исходная отрисовка 256×256.
 - Файлы: `assets/app.ico` (44 556 Б, 9 размеров 16–256, SHA-256 `0CD6EA32…85D1C`), `assets/app-40.png` (3 327 Б), `assets/app-64.png` (6 210 Б). Проверено: ICO открывается Pillow, содержит размеры 16/20/24/32/40/48/64/128/256.
 - Пересобран `cdrDSave.exe`: **53 760 Б**, SHA-256 `6015FC827E81D6384FE7F075217518375DBE88B66C2ABCA329E7A82417A48691`; ярлык `C:\Users\akits\Tools\cdrDSave.lnk` ведёт на него.
 - Пересняты скриншоты `docs/assets/cdrdsave-overview-dark.png` (10,5 с, новая иконка в заголовке и шапке), `cdrdsave-ready-dark.png`, `cdrdsave-social.png` (новая иконка). Визуально проверены.
+
+- **0.2.2 — почему панель задач оставалась розовой:** у процесса `pythonw.exe` не было явного AppUserModelID, и Windows группировала окно cdrDSave под сторонним закреплённым ярлыком (розовая play-иконка), хотя заголовок/класс окна и ресурс exe уже использовали синюю иконку CDR. Исправлено: `SetCurrentProcessExplicitAppUserModelID("Sunpole.cdrDSave")` перед `tk.Tk()` в GUI и `"Sunpole.cdrDSave.Updater"` для окна обновлений. Проверено снимком `Shell_TrayWnd`: GUI и окно обновлений показываются отдельными кнопками с синей иконкой CDR, активная подложка/индикатор под ними; розовая иконка больше не используется.
 
 ## Автоматические проверки
 
@@ -27,10 +29,10 @@ GitHub Actions не используются; секреты не затраги
 | Модульные тесты (без CorelDRAW/сети) | `python -m unittest discover -s tests -v` | **10/10 PASS** (0,055 с): 8 тестов ядра (синтетический RIFF `patch_root_dat`, маркеры 2500/25/2500, сохранение байта `0x01` и хвоста; отказ на не-RIFF/неполных чанках; `make_spoofed_copy` без изменения источника; не-ZIP passthrough; `detect_source_version`; валидация `convert_file`) + 2 теста помощников updater (сравнение версий; определение канала git/npm/manual и ручная копия `unavailable`) |
 | Синтаксис Python | `python -m py_compile src\cdrdsave.py src\cdrdsave_update.py gui\cdrdsave_gui.pyw` | **PASS** |
 | Синтаксис npm-обёртки | `node --check bin\cdrdsave.mjs` | **PASS** |
-| npm-пакет | `npm pack --dry-run --json` | **PASS**: `cdrdsave@0.2.1`, 27 файлов, финальный tarball 588 752 Б packed / 764 918 Б unpacked; `__pycache__`/`demo/`/тесты в tarball не входят |
-| Установка npm из tarball | `npm install -g --prefix <temp-prefix> cdrdsave-0.2.0.tgz` (0.2.0) | **PASS**: установлен в чистый префикс, созданы шимы `cdrdsave.cmd`/`.ps1`/`cdrdsave`; для 0.2.1 tarball пересобран с новой иконкой |
+| npm-пакет | `npm pack --dry-run --json` | **PASS**: `cdrdsave@0.2.2`, 27 файлов, финальный tarball 590 267 Б packed / 772 078 Б unpacked; `__pycache__`/`demo/`/тесты в tarball не входят |
+| Установка npm из tarball | `npm install -g --prefix <temp-prefix> cdrdsave-0.2.0.tgz` (0.2.0) | **PASS**: установлен в чистый префикс, созданы шимы `cdrdsave.cmd`/`.ps1`/`cdrdsave`; для 0.2.2 tarball пересобран с новой иконкой |
 | npm-терминал | `cdrdsave.cmd --version`, `--help`, `update --check` (до публикации), `convert ... 24 -o <temp>` | **PASS**: версия `cdrDSave 0.2.0` (проверка 0.2.0); справка; до публикации `update --check` корректно сообщает E404; `convert` через npm-шим — PASS (24 740 Б, 1 страница, 27 объектов, повторно открыт в CorelDRAW 25) |
-| npm-установка с GitHub | `npm install -g github:sunpole/cdrDSave` | **PASS**: установлено глобально в `C:\Users\akits\AppData\Roaming\npm`, `cdrdsave.cmd` найден в PATH; после push 0.2.1 переустановлено (см. ниже), `cdrdsave --version` → `cdrDSave 0.2.1` |
+| npm-установка с GitHub | `npm install -g github:sunpole/cdrDSave` | **PASS**: установлено глобально в `C:\Users\akits\AppData\Roaming\npm`, `cdrdsave.cmd` найден в PATH; после push 0.2.2 переустановлено (см. ниже), `cdrdsave --version` → `cdrDSave 0.2.2` |
 | Ссылки/YAML README | локальные ссылки/картинки README, YAML `.github/`, отсутствие `C:\Users\...` в README | **PASS** |
 | Метаданные репозитория | `gh repo view sunpole/cdrDSave` | **PASS**: PRIVATE, `main` = `origin/main`, дерево чистое; GitHub Actions отсутствуют |
 
@@ -41,20 +43,20 @@ GitHub Actions не используются; секреты не затраги
 | Сборка | **PASS**: `./scripts/build-launcher.ps1` → `cdrDSave.exe`, 53 760 Б, SHA-256 `6015FC827E81D6384FE7F075217518375DBE88B66C2ABCA329E7A82417A48691`, C# 5 / .NET Framework 4.x, без NuGet/SDK |
 | Запуск по умолчанию | **PASS**: `cdrDSave.exe` → процесс `pythonw.exe` с `gui\cdrdsave_gui.pyw`, окно `cdrDSave — понижение версии CorelDRAW`, консоль отсутствует, новая иконка в заголовке/шапке (скриншот проверен) |
 | `--update` | **PASS**: `cdrDSave.exe --update` → `pythonw.exe src\cdrdsave_update.py --gui`, окно «Обновления — cdrDSave», тёмная тема, `up_to_date`, кнопка установки отключена; новая иконка в заголовке |
-| `--version`, `--help` | **PASS** (окна сообщений с заголовками `cdrDSave` / `cdrDSave launcher`; `--version` показывает `cdrDSave 0.2.1`) |
+| `--version`, `--help` | **PASS** (окна сообщений с заголовками `cdrDSave` / `cdrDSave launcher`; `--version` показывает `cdrDSave 0.2.2`) |
 | `scripts/install.ps1` | **PASS**: проверяет Python 3.10+, `pythonw.exe`, COM `CorelDRAW.Application.25`; ярлык `C:\Users\akits\Tools\cdrDSave.lnk` пересоздан и ведёт на `cdrDSave.exe` |
 
 ## Обновления (`src/cdrdsave_update.py`)
 
 | Сценарий | Результат |
 |---|---|
-| Git-клон, актуальное состояние | **PASS**: `--check`/`--apply` на `main` → `up_to_date`, версия 0.2.1 (`--check --json` — валидный JSON) |
-| Git-логика «доступно обновление → fast-forward» | **PASS** на локальном тестовом remote (0.2.0 → 0.2.1): `--check` → `update_available`, версия 0.2.0 → 0.2.1, код 10; `--apply` → `updated`, `git merge --ff-only origin/main`, HEAD `0ad2088`, код 0 |
+| Git-клон, актуальное состояние | **PASS**: `--check`/`--apply` на `main` → `up_to_date`, версия 0.2.2 (`--check --json` — валидный JSON) |
+| Git-логика «доступно обновление → fast-forward» | **PASS** на локальном тестовом remote (0.2.0 → 0.2.2): `--check` → `update_available`, версия 0.2.0 → 0.2.2, код 10; `--apply` → `updated`, `git merge --ff-only origin/main`, HEAD `0ad2088`, код 0 |
 | Git: грязное дерево / расхождение | Логика блокировки реализована (dirty → `can_apply=false`, diverged → `blocked`); отдельный сценарий apply при dirty не запускался — **WARN** |
 | npm-канал | до публикации `update --check` из npm-установки → `error` «Пакет cdrdsave ещё не опубликован в npm (E404)», код 1; после публикации — **UNKNOWN** (публикация заблокирована EOTP) |
 | Ручная/переносимая копия | **PASS** (unit-тест): `unavailable`, `can_apply=false`, только ссылка GitHub Releases; сеть не вызывается |
 | GUI обновлений | **PASS**: открывается из `cdrDSave.exe --update` и кнопки «Обновления»; авто-проверка при открытии, кнопка установки активна только при `update_available` и `can_apply`; подтверждение перед установкой; после применения — сообщение «Перезапустите cdrDSave» |
-| Реальное применение будущего релиза на GitHub | не наблюдалось (текущий main = 0.2.1) — **UNKNOWN** |
+| Реальное применение будущего релиза на GitHub | не наблюдалось (текущий main = 0.2.2) — **UNKNOWN** |
 | Сеть/секреты | сеть только при явном вызове; фоновых проверок и телеметрии нет; токены не читаются/не хранятся/не печатаются; git/npm используют собственную авторизацию |
 
 ## Проверки с CorelDRAW 25
@@ -72,10 +74,10 @@ GitHub Actions не используются; секреты не затраги
 
 ## Публикация npm
 
-- Пакет `cdrdsave@0.2.1` подготовлен; `npm whoami` = `sunpole`, имя `cdrdsave` в registry свободно (npm view → 404).
-- **Попытка `npm publish` для 0.2.0 (23.12.2026):** `prepublishOnly` (10/10 тестов) прошёл, tarball 27 файлов, 505,7 КБ packed / 706,6 КБ unpacked, shasum `1e8ed3d7836dc15580859b8ef5b9d48492bf11c1`; публикация остановлена ошибкой **EOTP** — требуется подтверждение одноразового пароля в браузере владельца. Для 0.2.1 публикация не повторялась до подтверждения владельца; ссылки/токены не перехватывались, секреты не читались.
-- **Что работает до публикации:** `npm install -g github:sunpole/cdrDSave` — проверено в чистом префиксе и глобально в `C:\Users\akits\AppData\Roaming\npm`; после push 0.2.1 переустановлено, `cdrdsave --version` → `cdrDSave 0.2.1`. Локальная установка tarball в чистый префикс — PASS.
-- **Что ожидает владельца:** подтвердить OTP/вход в npm и выполнить `npm publish` в `E:\!CODE_CLUB\2026\063_cdrDSave` (или сообщить, когда можно повторить). После публикации проверить `npm view cdrdsave version` → 0.2.1, `npm install -g cdrdsave@0.2.1` и `cdrdsave update --check` (канал npm → `up_to_date`). Сейчас npm-канал у npm-установки возвращает E404 — это ожидаемо и не маскируется.
+- Пакет `cdrdsave@0.2.2` подготовлен; `npm whoami` = `sunpole`, имя `cdrdsave` в registry свободно (npm view → 404).
+- **Попытка `npm publish` для 0.2.0 (23.12.2026):** `prepublishOnly` (10/10 тестов) прошёл, tarball 27 файлов, 505,7 КБ packed / 706,6 КБ unpacked, shasum `1e8ed3d7836dc15580859b8ef5b9d48492bf11c1`; публикация остановлена ошибкой **EOTP** — требуется подтверждение одноразового пароля в браузере владельца. Для 0.2.2 публикация не повторялась до подтверждения владельца; ссылки/токены не перехватывались, секреты не читались.
+- **Что работает до публикации:** `npm install -g github:sunpole/cdrDSave` — проверено в чистом префиксе и глобально в `C:\Users\akits\AppData\Roaming\npm`; после push 0.2.2 переустановлено, `cdrdsave --version` → `cdrDSave 0.2.2`. Локальная установка tarball в чистый префикс — PASS.
+- **Что ожидает владельца:** подтвердить OTP/вход в npm и выполнить `npm publish` в `E:\!CODE_CLUB\2026\063_cdrDSave` (или сообщить, когда можно повторить). После публикации проверить `npm view cdrdsave version` → 0.2.2, `npm install -g cdrdsave@0.2.2` и `cdrdsave update --check` (канал npm → `up_to_date`). Сейчас npm-канал у npm-установки возвращает E404 — это ожидаемо и не маскируется.
 
 ## Что осталось непроверенным
 

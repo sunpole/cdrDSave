@@ -2,6 +2,23 @@
 
 > Проект разработан с помощью ИИ: **DeepSeek V4.1 Flash 1214** (усилие для этой сессии не зафиксировано). Подробности — в [CREDITS.md](CREDITS.md).
 
+## 0.2.2 — 2026-12-23
+
+### Исправлено
+
+- **Панель задач Windows показывала чужую розовую иконку (play-кнопка).** Причина: у процесса `pythonw.exe` не было явного AppUserModelID, и Windows группировала окно cdrDSave под сторонним закреплённым ярлыком (в панели задач была видна розовая иконка, хотя в заголовке и ресурсе exe уже была новая синяя иконка CDR).
+- **Исправление:** перед созданием `tk.Tk()` вызывается `SetCurrentProcessExplicitAppUserModelID("Sunpole.cdrDSave")` в `gui/cdrdsave_gui.pyw`; для окна обновлений — `"Sunpole.cdrDSave.Updater"` в `src/cdrdsave_update.py`.
+- **Проверено:** в панели задач GUI и окно обновлений теперь показываются отдельными кнопками с синей иконкой cdrDSave (страница CDR + бейдж сохранения); активная подложка/индикатор — под ними, розовая иконка больше не используется.
+- **Планы:** добавлен `docs/ROADMAP.md` — отложенный план (не декабрь 2026): открытый доступ для всех (публичные GitHub/npm), поддержка любой установленной версии CorelDRAW, единый централизованный установщик «сначала зависимости, потом клиент», winget/автономный клиент; ссылка добавлена в README (EN/RU), `AGENTS.md`, `CONTINUE_HERE.md`.
+- Версия **0.2.2** в `VERSION.txt`, `package.json`, README, бейджах и шаблоне issue; npm-пакет `cdrdsave@0.2.2` подготовлен, публикация по-прежнему ждёт подтверждения OTP владельцем (EOTP).
+
+### Проверки
+
+- `python -m unittest discover -s tests -v` — **10/10 PASS**; `python -m py_compile src\cdrdsave.py src\cdrdsave_update.py gui\cdrdsave_gui.pyw` — OK; `node --check bin\cdrdsave.mjs` — OK.
+- Панель задач (снимок `Shell_TrayWnd`): процесс `pythonw.exe gui\cdrdsave_gui.pyw` → отдельная синяя иконка CDR, активный индикатор под ней; `cdrDSave.exe --update` → отдельная синяя иконка окна обновлений. `cdrDSave.exe` не менялся (53 760 Б, SHA-256 `6015FC82…A48691`).
+- `npm pack --dry-run` — 27 файлов; `npm install -g github:sunpole/cdrDSave` обновлён до 0.2.2 после push; npm-канал до публикации — E404; git-клон — `up_to_date` 0.2.2.
+- GitHub Actions не используются; секреты не затрагивались. Ограничения 0.2.0/0.2.1 остаются в силе; независимая приёмка, Windows 10, масштаб 125–150%, контролируемый отказ CorelDRAW и публикация npm (EOTP) — UNKNOWN.
+
 ## 0.2.1 — 2026-12-23
 
 ### Исправлено
@@ -44,7 +61,7 @@
 
 - `tests/test_cdrdsave.py`: **10 тестов** (было 8; добавлены проверки сравнения версий, определения канала git/npm/manual и поведения ручной копии).
 - README (EN/RU) обновлён: установка через exe, npm и Python, раздел обновлений, новая структура проекта, версия 0.2.0, бейдж npm и тестов 10/10; скриншоты и social preview пересняты с кнопкой «Обновления» и актуальным временем 15,3 с.
-- `SECURITY.md`, `CONTRIBUTING.md`, `CREDITS.md`, `docs/VERIFICATION.md`, `AGENTS.md`, `CONTINUE_HERE.md` обновлены под новую структуру, сеть обновлений и неподписанный запускатор.
+- `SECURITY.md`, `CONTRIBUTING.md`, `CREDITS.md`, `docs/VERIFICATION.md`, `AGENTS.md`, `CONTINUE_HERE.md`, `docs/ROADMAP.md` (отложенные планы) обновлены/добавлены под новую структуру, сеть обновлений и неподписанный запускатор.
 
 ### Проверки
 

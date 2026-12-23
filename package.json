@@ -1,6 +1,6 @@
 {
   "name": "cdrdsave",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Local Windows utility + Tkinter GUI: re-save CorelDRAW CDR 27+ files to older CDR versions (24/19/16) via installed CorelDRAW 2024 (v25) COM",
   "license": "MIT",
   "author": "Anton Mahomedov (sunpole) (https://github.com/sunpole)",

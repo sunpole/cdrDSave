@@ -353,6 +353,10 @@ def run_gui() -> int:
 
     if os.name == "nt":
         try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Sunpole.cdrDSave.Updater")
+        except Exception:
+            pass
+        try:
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
             try:

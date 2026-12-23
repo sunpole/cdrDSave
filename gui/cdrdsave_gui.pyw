@@ -34,8 +34,23 @@ if str(SRC_DIR) not in sys.path:
 import cdrdsave as engine  # noqa: E402
 
 APP_TITLE = "cdrDSave"
+APP_USER_MODEL_ID = "Sunpole.cdrDSave"
 ASSETS_DIR = ROOT_DIR / "assets"
 ICON_PATH = ASSETS_DIR / "app.ico"
+
+
+def _set_app_user_model_id():
+    """Give the process a stable AUMID so Windows taskbar uses OUR window icon.
+
+    Without an explicit AUMID, Windows may group pythonw.exe windows under an
+    unrelated pinned shortcut (e.g. an old Python app / other pinned program).
+    Must be called before tk.Tk() is created.
+    """
+    if os.name == "nt":
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_USER_MODEL_ID)
+        except Exception:
+            pass
 SETTINGS_PATH = Path(
     os.environ.get("CDRDSAVE_SETTINGS")
     or os.environ.get("CDR_DOWNGRADE_SETTINGS")
@@ -1587,6 +1602,7 @@ class CdrDowngradeApp:
 
 
 def main():
+    _set_app_user_model_id()
     if os.name == "nt":
         try:
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
