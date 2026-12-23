@@ -27,9 +27,16 @@ body:
     id: cdrdsave-version
     attributes:
       label: cdrDSave version or commit
-      placeholder: "0.1.0 or commit hash"
+      placeholder: "0.2.0 or commit hash"
     validations:
       required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js / npm version (if npm wrapper or updater was used)
+      placeholder: "Node 26.14.0 / npm 11.21.3"
+    validations:
+      required: false
   - type: input
     id: windows-version
     attributes:
@@ -57,8 +64,10 @@ body:
     attributes:
       label: How was cdrDSave started?
       options:
-        - GUI via pythonw (cdrdsave_gui.pyw or shortcut created by scripts/install.ps1)
-        - CLI (python cdrdsave.py ...)
+        - cdrDSave.exe launcher (double-click or shortcut created by scripts/install.ps1)
+        - npm CLI (cdrdsave / cdrdsave convert ... / npx)
+        - Direct Python (python src\cdrdsave.py ... / pythonw gui\cdrdsave_gui.pyw)
+        - Updater (cdrDSave.exe --update / «Обновления» / cdrdsave update / cdrdsave_update.py)
         - Other / not sure
     validations:
       required: true
@@ -85,7 +94,7 @@ body:
     id: journal
     attributes:
       label: Journal text (redacted)
-      description: Open the "Журнал" window in cdrDSave or run the CLI and paste the steps. Remove personal paths, file names, and any confidential data before posting.
+      description: Open the "Журнал" window in cdrDSave, the updater dialog, or run the CLI and paste the steps. Remove personal paths, file names, credentials/tokens, and any confidential data before posting.
     validations:
       required: false
   - type: checkboxes

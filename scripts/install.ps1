@@ -7,7 +7,8 @@ Checks cdrDSave requirements and creates a shortcut for the current user.
 cdrDSave runs directly from this repository checkout; nothing is copied and no
 administrator rights are needed. The script checks Python 3.10+, pythonw.exe and
 the CorelDRAW 25 COM registration (CorelDRAW.Application.25), then creates a
-shortcut that starts cdrdsave_gui.pyw through pythonw.exe without a console window.
+shortcut to cdrDSave.exe (preferred, no console) or to
+pythonw.exe "gui\cdrdsave_gui.pyw" when the launcher is not built.
 
 .PARAMETER ShortcutPath
 Optional shortcut path. Default: %USERPROFILE%\Tools\cdrDSave.lnk
@@ -44,10 +45,12 @@ if ($Uninstall) {
     exit 0
 }
 
-$gui = Join-Path $root 'cdrdsave_gui.pyw'
-$engine = Join-Path $root 'cdrdsave.py'
+$gui = Join-Path $root 'gui\cdrdsave_gui.pyw'
+$engine = Join-Path $root 'src\cdrdsave.py'
+$updater = Join-Path $root 'src\cdrdsave_update.py'
 $icon = Join-Path $root 'assets\app.ico'
-foreach ($required in @($gui, $engine, $icon)) {
+$launcher = Join-Path $root 'cdrDSave.exe'
+foreach ($required in @($gui, $engine, $updater, $icon)) {
     if (-not (Test-Path -LiteralPath $required)) {
         throw "Required project file was not found: $required. Run the script from a cdrDSave checkout."
     }
@@ -92,16 +95,26 @@ if ($parent -and -not (Test-Path -LiteralPath $parent)) {
 
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($ShortcutPath)
-$shortcut.TargetPath = $pythonw
-$shortcut.Arguments = '"' + $gui + '"'
+if (Test-Path -LiteralPath $launcher) {
+    $shortcut.TargetPath = $launcher
+    $shortcut.Arguments = ''
+    $shortcut.IconLocation = "$launcher,0"
+} else {
+    $shortcut.TargetPath = $pythonw
+    $shortcut.Arguments = '"' + $gui + '"'
+    $shortcut.IconLocation = $icon + ',0'
+}
 $shortcut.WorkingDirectory = $root
-$shortcut.IconLocation = $icon + ',0'
 $shortcut.Description = 'cdrDSave - save CDR 27+ to older CorelDRAW versions locally'
 $shortcut.WindowStyle = 1
 $shortcut.Save()
 
 Write-Host "Shortcut created: $ShortcutPath"
-Write-Host "Target: $pythonw `"$gui`""
+if (Test-Path -LiteralPath $launcher) {
+    Write-Host "Target: $launcher"
+} else {
+    Write-Host "Target: $pythonw `"$gui`""
+    Write-Host 'Note: cdrDSave.exe was not found; build it with ./scripts/build-launcher.ps1'
+}
 Write-Host 'CorelDRAW 25 COM: registered; Python: OK.'
-Write-Host 'Run the shortcut to open cdrDSave without a console window.'
 Write-Host "Remove the shortcut later with: ./scripts/install.ps1 -Uninstall"

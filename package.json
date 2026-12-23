@@ -1,0 +1,69 @@
+{
+  "name": "cdrdsave",
+  "version": "0.2.0",
+  "description": "Local Windows utility + Tkinter GUI: re-save CorelDRAW CDR 27+ files to older CDR versions (24/19/16) via installed CorelDRAW 2024 (v25) COM",
+  "license": "MIT",
+  "author": "Anton Mahomedov (sunpole) (https://github.com/sunpole)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sunpole/cdrDSave.git"
+  },
+  "homepage": "https://github.com/sunpole/cdrDSave#readme",
+  "bugs": {
+    "url": "https://github.com/sunpole/cdrDSave/issues"
+  },
+  "type": "module",
+  "bin": {
+    "cdrdsave": "bin/cdrdsave.mjs"
+  },
+  "files": [
+    "bin/cdrdsave.mjs",
+    "src/cdrdsave.py",
+    "src/cdrdsave_update.py",
+    "gui/cdrdsave_gui.pyw",
+    "assets/app.ico",
+    "assets/app-40.png",
+    "assets/app-64.png",
+    "assets/folder-20.png",
+    "assets/folder-24.png",
+    "assets/history-56.png",
+    "docs/VERIFICATION.md",
+    "docs/assets/cdrdsave-overview-dark.png",
+    "docs/assets/cdrdsave-ready-dark.png",
+    "docs/assets/cdrdsave-social.png",
+    "scripts/install.ps1",
+    "scripts/build-launcher.ps1",
+    "scripts/launcher/Program.cs",
+    "cdrDSave.exe",
+    "VERSION.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE",
+    "CREDITS.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "python -m unittest discover -s tests -v",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "win32"
+  ],
+  "keywords": [
+    "coreldraw",
+    "cdr",
+    "cdr-converter",
+    "coreldraw-2024",
+    "downgrade",
+    "tkinter",
+    "python",
+    "windows",
+    "desktop-app",
+    "local-first"
+  ]
+}

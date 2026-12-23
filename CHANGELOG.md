@@ -2,6 +2,51 @@
 
 > Проект разработан с помощью ИИ: **DeepSeek V4.1 Flash 1214** (усилие для этой сессии не зафиксировано). Подробности — в [CREDITS.md](CREDITS.md).
 
+## 0.2.0 — 2026-12-23
+
+### Структура и запускатор
+
+- **Скрипты убраны из корня проекта:** движок/CLI — `src/cdrdsave.py`, обновления — `src/cdrdsave_update.py`, GUI — `gui/cdrdsave_gui.pyw`, npm-обёртка — `bin/cdrdsave.mjs`, сборка/установка — `scripts/`, тесты — `tests/`. В корне остались запускатор `cdrDSave.exe`, `package.json`, документация и папки.
+- **Запускатор `cdrDSave.exe`:** C# WinExe (~36 КБ, .NET Framework 4.x), иконка; по умолчанию запускает GUI через `pythonw.exe` без окна консоли, `--update` открывает окно обновлений, `--version`/`--help` показывают сообщение. Исходник — `scripts/launcher/Program.cs`, сборка — `scripts/build-launcher.ps1` (встроенный `csc.exe`, без внешних пакетов).
+- `scripts/install.ps1` теперь создаёт ярлык на `cdrDSave.exe` (запасной вариант — `pythonw.exe gui\cdrdsave_gui.pyw`), проверки Python 3.10+ и COM `CorelDRAW.Application.25` сохранены.
+
+### Обновления из GitHub и npm
+
+- **Новый модуль `src/cdrdsave_update.py`:** тёмное Tk-окно (`--gui`) и CLI (`--check`, `--apply`, `--json`).
+  - Git-клон: `git fetch origin refs/heads/main:refs/remotes/origin/main`, сравнение `HEAD` с `origin/main`, при чистом рабочем дереве — только `git merge --ff-only origin/main`; при локальных изменениях или расхождении веток обновление отключается с пояснением (без `reset --hard` и force).
+  - Глобальная установка npm (`node_modules\cdrdsave`): сравнение `VERSION.txt` с `npm view cdrdsave version`, установка — `npm install -g cdrdsave@latest`.
+  - Локальная/переносимая копия: только ссылка на GitHub Releases, без автообновления.
+- Сеть — только по явному действию (кнопка/команда); фоновых проверок и телеметрии нет; токены не читаются, не хранятся и не печатаются. git/npm используют собственную авторизацию.
+- В GUI добавлена кнопка **«Обновления»** в нижней строке; запускатор поддерживает `cdrDSave.exe --update`.
+
+### Терминал и npm
+
+- Добавлен npm-пакет **`cdrdsave@0.2.0`** (`package.json`, `bin/cdrdsave.mjs`, Node.js >=18, `"os": ["win32"]`, без runtime-зависимостей; 27 файлов в tarball).
+- Команды: `cdrdsave` (GUI без консоли), `cdrdsave gui`, `cdrdsave convert <file.cdr> <version> [-o <out>] [--force]`, `cdrdsave <file.cdr> <version>`, `cdrdsave update [--check] [--json] [--gui]`, `cdrdsave --version`, `cdrdsave --help`.
+- Python CLI остаётся доступен напрямую: `python src\cdrdsave.py ...`; GUI — `pythonw gui\cdrdsave_gui.pyw`.
+
+### Тесты, документация, скриншоты
+
+- `tests/test_cdrdsave.py`: **10 тестов** (было 8; добавлены проверки сравнения версий, определения канала git/npm/manual и поведения ручной копии).
+- README (EN/RU) обновлён: установка через exe, npm и Python, раздел обновлений, новая структура проекта, версия 0.2.0, бейдж npm и тестов 10/10; скриншоты и social preview пересняты с кнопкой «Обновления» и актуальным временем 15,3 с.
+- `SECURITY.md`, `CONTRIBUTING.md`, `CREDITS.md`, `docs/VERIFICATION.md`, `AGENTS.md`, `CONTINUE_HERE.md` обновлены под новую структуру, сеть обновлений и неподписанный запускатор.
+
+### Проверки
+
+- `python -m unittest discover -s tests -v` — **10/10 PASS**; `python -m py_compile src\cdrdsave.py src\cdrdsave_update.py gui\cdrdsave_gui.pyw` — OK; `node --check bin\cdrdsave.mjs` — OK.
+- CLI через npm-шим: `cdrdsave convert SUMMIT_240х330х100.cdr 24 -o <temp>` — PASS (24 740 Б, 1 страница, 27 объектов, повторно открыт в CorelDRAW 25); Python CLI v16 — PASS (22 876 Б).
+- GUI-сценарий: 8 групп PASS (v19, 0→100%, 10 последних файлов, журнал); визуально проверены новые скриншоты и кнопка «Обновления».
+- Запускатор: `cdrDSave.exe` → GUI через `pythonw.exe` без консоли — PASS; `cdrDSave.exe --update` → окно обновлений — PASS.
+- Обновления: git-клон — `--check`/`--apply` на актуальном `main` → `up_to_date` (0.2.0); git-логика «available → fast-forward» проверена на временном локальном remote (0.2.0 → 0.2.1); npm-канал — см. `docs/VERIFICATION.md`.
+- npm: `npm pack --dry-run` — 27 файлов (~493 КБ); установка tarball в чистый префикс и `cdrdsave --version`/`--help`/`convert` — PASS.
+- GitHub Actions не используются; секреты не затрагивались.
+
+### Ограничения
+
+- Подмена версии неофициальна: сложные макеты v27+ могут не открыться или потерять оформление; гарантированно — только CorelDRAW не ниже исходной версии.
+- Запускатор не подписан (возможно предупреждение SmartScreen при скачивании из сети) и требует установленного Python 3.10+ (это не встроенный Python).
+- Применение обновления на реальном изменённом GitHub-репозитории, независимая приёмка, Windows 10, масштаб 125–150% и контролируемый отказ CorelDRAW — UNKNOWN.
+
 ## 0.1.0 — 2026-12-23
 
 ### Возможности

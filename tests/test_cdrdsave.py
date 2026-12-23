@@ -15,10 +15,14 @@ import unittest
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+SRC = os.path.join(ROOT, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
+
+from pathlib import Path
 
 import cdrdsave as engine  # noqa: E402
+import cdrdsave_update as updater  # noqa: E402
 
 
 def make_root_dat(core_ver: int = 2700, major: int = 27, form: bytes = b"CDRU") -> bytes:
@@ -155,6 +159,41 @@ class ConvertValidationTests(unittest.TestCase):
                     fh.write(b"data")
             with self.assertRaises(FileExistsError):
                 engine.convert_file(src, 24, output=out)
+
+
+class UpdaterHelperTests(unittest.TestCase):
+    def test_version_comparison(self):
+        self.assertEqual(updater.compare_versions("0.2.0", "0.1.9"), 1)
+        self.assertEqual(updater.compare_versions("0.2.0", "0.2.0"), 0)
+        self.assertEqual(updater.compare_versions("0.1.0", "0.2.0"), -1)
+        self.assertEqual(updater.compare_versions("0.10.0", "0.2.9"), 1)
+        self.assertEqual(updater.compare_versions("v0.2.0", "0.2"), 0)
+
+    def test_channel_detection_and_manual_check(self):
+        with tempfile.TemporaryDirectory(prefix="cdrdsave-test-") as tmp:
+            git_dir = os.path.join(tmp, "gitcopy")
+            os.makedirs(os.path.join(git_dir, ".git"))
+            with open(os.path.join(git_dir, "VERSION.txt"), "w", encoding="utf-8") as fh:
+                fh.write("0.2.0\n")
+            self.assertEqual(updater.detect_channel(git_dir), "git")
+            self.assertEqual(updater.read_version(Path(git_dir)), "0.2.0")
+
+            npm_dir = os.path.join(tmp, "node_modules", "cdrdsave")
+            os.makedirs(npm_dir)
+            with open(os.path.join(npm_dir, "VERSION.txt"), "w", encoding="utf-8") as fh:
+                fh.write("0.2.0\n")
+            self.assertEqual(updater.detect_channel(npm_dir), "npm")
+
+            manual_dir = os.path.join(tmp, "manual")
+            os.makedirs(manual_dir)
+            with open(os.path.join(manual_dir, "VERSION.txt"), "w", encoding="utf-8") as fh:
+                fh.write("0.2.0\n")
+            self.assertEqual(updater.detect_channel(manual_dir), "manual")
+            result = updater.check_for_updates(Path(manual_dir))
+            self.assertTrue(result["ok"])
+            self.assertEqual(result["status"], "unavailable")
+            self.assertFalse(result["can_apply"])
+            self.assertEqual(result["channel"], "manual")
 
 
 if __name__ == "__main__":

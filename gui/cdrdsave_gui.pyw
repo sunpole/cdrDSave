@@ -26,13 +26,15 @@ import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import filedialog, messagebox
 
-APP_DIR = Path(__file__).resolve().parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+GUI_DIR = Path(__file__).resolve().parent
+ROOT_DIR = GUI_DIR.parent
+SRC_DIR = ROOT_DIR / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 import cdrdsave as engine  # noqa: E402
 
 APP_TITLE = "cdrDSave"
-ASSETS_DIR = APP_DIR / "assets"
+ASSETS_DIR = ROOT_DIR / "assets"
 ICON_PATH = ASSETS_DIR / "app.ico"
 SETTINGS_PATH = Path(
     os.environ.get("CDRDSAVE_SETTINGS")
@@ -911,6 +913,11 @@ class CdrDowngradeApp:
             font_key="button_small", padx=6, pady=2,
         )
         self.journal_btn.pack(side="left")
+        self.update_btn = ModernButton(
+            foot, text="Обновления", command=self._open_updater, kind="ghost",
+            font_key="button_small", padx=6, pady=2,
+        )
+        self.update_btn.pack(side="left", padx=(3, 0))
         self._label(
             foot, "Оригинал не изменяется · файл проверяется после сохранения",
             "hint", C["subtle"], bg=C["bg"],
@@ -1544,6 +1551,20 @@ class CdrDowngradeApp:
             self._append_log(
                 "  Внимание: версия подменялась для открытия — проверьте внешний вид и текст результата."
             )
+
+    def _open_updater(self):
+        updater = ROOT_DIR / "src" / "cdrdsave_update.py"
+        if not updater.is_file():
+            messagebox.showerror(
+                "Обновления недоступны",
+                f"Не найден модуль обновлений:\n{updater}",
+                parent=self.root,
+            )
+            return
+        try:
+            subprocess.Popen([sys.executable, str(updater), "--gui"], cwd=str(ROOT_DIR))
+        except Exception as e:
+            messagebox.showerror("Не удалось открыть обновления", str(e), parent=self.root)
 
     def _show_in_folder(self):
         if not self.last_output or not os.path.isfile(self.last_output):
