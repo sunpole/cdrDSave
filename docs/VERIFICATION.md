@@ -34,7 +34,7 @@ GitHub Actions не используются; секреты не затраги
 | npm-терминал | `cdrdsave.cmd --version`, `--help`, `update --check` (до публикации), `convert ... 24 -o <temp>` | **PASS**: версия `cdrDSave 0.2.0` (проверка 0.2.0); справка; до публикации `update --check` корректно сообщает E404; `convert` через npm-шим — PASS (24 740 Б, 1 страница, 27 объектов, повторно открыт в CorelDRAW 25) |
 | npm-установка с GitHub | `npm install -g github:sunpole/cdrDSave` | **PASS**: установлено глобально в `%USERPROFILE%\AppData\Roaming\npm`, `cdrdsave.cmd` найден в PATH; после push 0.2.2 переустановлено (см. ниже), `cdrdsave --version` → `cdrDSave 0.2.2` |
 | Ссылки/YAML README | локальные ссылки/картинки README, YAML `.github/`, отсутствие `C:\Users\...` в README | **PASS** |
-| Метаданные репозитория | `gh repo view sunpole/cdrDSave` | **PASS**: PRIVATE, `main` = `origin/main`, дерево чистое; GitHub Actions отсутствуют |
+| Метаданные репозитория | `gh repo view sunpole/cdrDSave` | **PASS**: PUBLIC (23.12.2026), `main` = `origin/main`, дерево чистое; GitHub Actions отсутствуют |
 
 ## Запускатор `cdrDSave.exe`
 
@@ -53,7 +53,7 @@ GitHub Actions не используются; секреты не затраги
 | Git-клон, актуальное состояние | **PASS**: `--check`/`--apply` на `main` → `up_to_date`, версия 0.2.2 (`--check --json` — валидный JSON) |
 | Git-логика «доступно обновление → fast-forward» | **PASS** на локальном тестовом remote (0.2.0 → 0.2.2): `--check` → `update_available`, версия 0.2.0 → 0.2.2, код 10; `--apply` → `updated`, `git merge --ff-only origin/main`, HEAD `0ad2088`, код 0 |
 | Git: грязное дерево / расхождение | Логика блокировки реализована (dirty → `can_apply=false`, diverged → `blocked`); отдельный сценарий apply при dirty не запускался — **WARN** |
-| npm-канал | до публикации `update --check` из npm-установки → `error` «Пакет cdrdsave ещё не опубликован в npm (E404)», код 1; после публикации — **UNKNOWN** (публикация заблокирована EOTP) |
+| npm-канал | **PASS** (после публикации 0.2.2): `cdrdsave update --check` из registry-установки → канал npm, `up_to_date` 0.2.2, код 0; до публикации ожидаемо возвращал E404 |
 | Ручная/переносимая копия | **PASS** (unit-тест): `unavailable`, `can_apply=false`, только ссылка GitHub Releases; сеть не вызывается |
 | GUI обновлений | **PASS**: открывается из `cdrDSave.exe --update` и кнопки «Обновления»; авто-проверка при открытии, кнопка установки активна только при `update_available` и `can_apply`; подтверждение перед установкой; после применения — сообщение «Перезапустите cdrDSave» |
 | Реальное применение будущего релиза на GitHub | не наблюдалось (текущий main = 0.2.2) — **UNKNOWN** |
@@ -72,16 +72,17 @@ GitHub Actions не используются; секреты не затраги
 Демонстрационные файлы для скриншотов лежат в локальной папке `demo/` внутри проекта (в `.gitignore`, в репозиторий не входит).
 В README-скриншотах и тексте нет `C:\Users\...`.
 
-## Публикация npm
+## Публикация и публичный доступ (23.12.2026)
 
-- Пакет `cdrdsave@0.2.2` подготовлен; `npm whoami` = `sunpole`, имя `cdrdsave` в registry свободно (npm view → 404).
-- **Попытка `npm publish` для 0.2.0 (23.12.2026):** `prepublishOnly` (10/10 тестов) прошёл, tarball 27 файлов, 505,7 КБ packed / 706,6 КБ unpacked, shasum `1e8ed3d7836dc15580859b8ef5b9d48492bf11c1`; публикация остановлена ошибкой **EOTP** — требуется подтверждение одноразового пароля в браузере владельца. Для 0.2.2 публикация не повторялась до подтверждения владельца; ссылки/токены не перехватывались, секреты не читались.
-- **Что работает до публикации:** `npm install -g github:sunpole/cdrDSave` — проверено в чистом префиксе и глобально в `%USERPROFILE%\AppData\Roaming\npm`; после push 0.2.2 переустановлено, `cdrdsave --version` → `cdrDSave 0.2.2`. Локальная установка tarball в чистый префикс — PASS.
-- **Что ожидает владельца:** подтвердить OTP/вход в npm и выполнить `npm publish` в `C:\Tools\063_cdrDSave` (или сообщить, когда можно повторить). После публикации проверить `npm view cdrdsave version` → 0.2.2, `npm install -g cdrdsave@0.2.2` и `cdrdsave update --check` (канал npm → `up_to_date`). Сейчас npm-канал у npm-установки возвращает E404 — это ожидаемо и не маскируется.
+- **Репозиторий PUBLIC:** `gh repo view sunpole/cdrDSave` → `isPrivate=false`, visibility `PUBLIC`; анонимный `https://api.github.com/repos/sunpole/cdrDSave` → HTTP 200; анонимный `git ls-remote https://github.com/sunpole/cdrDSave.git` → ветка `main` и тег `v0.2.2` доступны; включено private vulnerability reporting.
+- **Аудит перед публикацией:** в 37 отслеживаемых файлах токенов/паролей/приватных ключей не найдено; личные пути (`C:\Users\akits`) и временные пути заменены в документации на `%USERPROFILE%`, `C:\Tools\063_cdrDSave`, `<temp>`. В истории коммитов остаётся email автора `akitsatnafiya@gmail.com` и старые пути (история не переписывалась).
+- **npm publish `cdrdsave@0.2.2`:** выполнен через видимое окно PowerShell с TTY: `npm login --auth-type=web` (подтверждение в браузере владельцем), затем `npm publish --access public` → exit 0. Registry: `latest` = **0.2.2**, 27 файлов, 590,4 КБ packed / 772,7 КБ unpacked (`dist.unpackedSize` = 772 716), shasum `374b7badb833ee06d012268066375f6592e672c6`. При первой публикации registry создал служебный stub `0.0.0-stage` (placeholder, не рабочая версия; `latest` указывает на 0.2.2).
+- **Проверка из registry:** `npm install -g cdrdsave@0.2.2` → PASS (глобально в `%USERPROFILE%\AppData\Roaming\npm`), `cdrdsave --version` → `cdrDSave 0.2.2`, `cdrdsave update --check` → канал npm, `up_to_date` 0.2.2, exit 0.
+- **Ранее проверенное до публикации:** `npm install -g github:sunpole/cdrDSave` PASS; tarball в чистом префиксе, `cdrdsave convert` PASS. Попытка `npm publish` для 0.2.0 останавливалась на EOTP (505,7 КБ, shasum `1e8ed3d7836dc15580859b8ef5b9d48492bf11c1`) — преодолено interactive web-auth публикацией 0.2.2.
 
 ## Что осталось непроверенным
 
-- **UNKNOWN:** публикация npm (EOTP — нужно подтверждение владельца) и пост-публикационная проверка npm-канала; применение обновления из реального нового релиза GitHub/npm (git-логика проверена на локальном remote); независимая приёмка другим агентом/человеком; Windows 10; масштаб 125–150%; контролируемый отказ CorelDRAW; сложные документы v27+ с эффектами, таблицами, несколькими страницами, шрифтами и внедрёнными объектами (проверен простой макет: 1 страница, 27 объектов).
+- **UNKNOWN:** применение обновления из реального нового релиза GitHub/npm (git-логика проверена на локальном remote, npm-канал проверен на up_to_date); независимая приёмка другим агентом/человеком; Windows 10; масштаб 125–150%; контролируемый отказ CorelDRAW; сложные документы v27+ с эффектами, таблицами, несколькими страницами, шрифтами и внедрёнными объектами (проверен простой макет: 1 страница, 27 объектов).
 - **WARN:** ветка `scripts/install.ps1 -Uninstall` не запускалась, чтобы не удалять файлы (протокол); `cdrDSave.exe` не подписан (SmartScreen может предупредить); подмена версии неофициальна и не гарантирует сохранность нового оформления.
 - **N/A:** GitHub Actions, телеметрия, секреты в проекте не используются.
 

@@ -1,7 +1,7 @@
 # cdrDSave
 
 [![version](https://img.shields.io/badge/version-0.2.2-blue.svg)](VERSION.txt)
-[![npm](https://img.shields.io/badge/npm-cdrdsave%400.2.2%20(registry%20pending)-orange)](package.json)
+[![npm](https://img.shields.io/npm/v/cdrdsave.svg)](https://www.npmjs.com/package/cdrdsave)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![tests](https://img.shields.io/badge/tests-10%2F10-brightgreen)](docs/VERIFICATION.md)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -12,22 +12,23 @@
 **A local Windows utility + dark Tkinter GUI + npm terminal CLI that re-saves CorelDRAW CDR 27+ files into older CDR versions
 (24 / 19 / 16 / …) using the CorelDRAW 2024 (v25) already installed on the same PC — no CorelDRAW 27+ required.**
 
-Start it with the **`cdrDSave.exe`** launcher (no console window), from a git checkout, or install the npm package with
-**`npm install -g github:sunpole/cdrDSave`** (works now for this private repo with git auth; registry publication of **`cdrdsave@0.2.2`**
-is prepared and waiting for the owner's one-time password confirmation). The launcher and the GUI can receive updates from GitHub
-(git fast-forward) or from npm (`npm install -g cdrdsave@latest` after publication) — always on explicit request, never silently.
+Start it with the **`cdrDSave.exe`** launcher (no console window), from a public git checkout, or install the npm package with
+**`npm install -g cdrdsave@0.2.2`** (public registry; `npm install -g github:sunpole/cdrDSave` also works without auth). The launcher
+and the GUI can receive updates from public GitHub (git fast-forward) or npm (`npm install -g cdrdsave@latest`) — always on explicit
+request, never silently.
 
 The engine substitutes only the format-version markers in a temporary copy of the CDR, opens that copy in CorelDRAW 25 through
 COM, saves it with CorelDRAW's own Save As (verified versions: 24, 19, 16), and reopens the result to confirm it loads. The
 original file is never modified. The GUI shows deterministic progress 0–100% driven by real stages, displays actual elapsed
 time, keeps the last 10 opened files in a sidebar, and opens the updater with the **«Обновления»** footer button.
 
-**Status:** private repository, version **0.2.2**, MIT License. npm package: `cdrdsave@0.2.2` — registry publication is pending the owner's
-one-time password (EOTP); `npm install -g github:sunpole/cdrDSave` was verified and installed globally on the test PC. Checks on
-2026-12-23: unit tests **10/10 PASS**; `py_compile` OK; `node --check` OK; CLI via the npm shim v27.3 → **v24** PASS (and v16 via the
-Python CLI); GUI scenario test **8 groups PASS**; launcher `cdrDSave.exe` GUI and `--update` PASS; updater checks git/GitHub and the
-pre-publication npm E404 path PASS, git fast-forward update PASS on a local test remote; npm tarball installed into a clean prefix and
-`cdrdsave convert` verified. Version 0.2.1 replaced the generic blue download-arrow icon with a unique cdrDSave icon (a CDR page with a save badge); 0.2.2 sets an explicit AppUserModelID for the GUI/updater processes so the Windows taskbar shows this blue icon instead of grouping pythonw.exe under an unrelated pinned shortcut.
+**Status:** public repository, version **0.2.2**, MIT License. npm package **`cdrdsave@0.2.2` is published publicly** (`latest` = 0.2.2,
+27 files, 590.4 kB packed / 772.7 kB unpacked, shasum `374b7badb833ee06d012268066375f6592e672c6`). Checks on 2026-12-23: unit tests
+**10/10 PASS**; `py_compile` OK; `node --check` OK; CLI via the npm shim v27.3 → **v24** PASS (and v16 via the Python CLI); GUI scenario
+test **8 groups PASS**; launcher `cdrDSave.exe` GUI and `--update` PASS; updater git/GitHub `up_to_date` and git fast-forward update PASS
+on a local test remote; registry install `npm install -g cdrdsave@0.2.2` PASS, `cdrdsave --version` → 0.2.2 and
+`cdrdsave update --check` → npm channel `up_to_date`; `npm install -g github:sunpole/cdrDSave` PASS; taskbar icon fix verified. Also
+verified: `npm install -g github:sunpole/cdrDSave`, `cdrdsave convert` from the npm shim, and clean-prefix tarball install. Version 0.2.1 replaced the generic blue download-arrow icon with a unique cdrDSave icon (a CDR page with a save badge); 0.2.2 sets an explicit AppUserModelID for the GUI/updater processes so the Windows taskbar shows this blue icon instead of grouping pythonw.exe under an unrelated pinned shortcut.
 Independent acceptance, 125–150% scaling, and a controlled CorelDRAW failure remain **UNKNOWN**.
 See [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
@@ -63,7 +64,7 @@ See [docs/VERIFICATION.md](docs/VERIFICATION.md).
 - Locally installed and licensed **CorelDRAW 2024 (v25)** with COM automation registered as `CorelDRAW.Application.25`
   (tested with CorelDRAW 2024 25.2.1.313).
 - For the npm wrapper/package only: Node.js 18+ (tested on Node 26.14.0 / npm 11.21.3). No runtime npm dependencies.
-- For updates: git credentials for this private repository (git channel) or access to the npm registry (npm channel).
+- For updates: public GitHub and the public npm registry; no special credentials or tokens are needed.
 
 ### Option A — launcher `cdrDSave.exe` (recommended on Windows)
 
@@ -86,12 +87,11 @@ To rebuild the launcher from source:
 Use `-ShortcutPath` to place the shortcut elsewhere (for example on the Desktop):
 `.\scripts\install.ps1 -ShortcutPath "$env:USERPROFILE\Desktop\cdrDSave.lnk"`.
 
-### Option B — install via npm/GitHub and work in the terminal
+### Option B — install via npm and work in the terminal
 
 ```powershell
-npm install -g github:sunpole/cdrDSave   # works now (private repo: needs git auth); verified on the test PC
-# or, from a local checkout: npm install -g .   (or npm link)
-# after the owner confirms the npm one-time password: npm install -g cdrdsave@0.2.2
+npm install -g cdrdsave@0.2.2
+# or from GitHub: npm install -g github:sunpole/cdrDSave
 cdrdsave                           # open the GUI (no console window)
 cdrdsave convert "C:\art\layout.cdr" 24 -o "C:\art\layout_v24.cdr"
 cdrdsave "C:\art\layout.cdr" 19    # shortcut for convert
@@ -101,10 +101,10 @@ cdrdsave --version
 cdrdsave --help
 ```
 
-The npm package is Windows-only (`"os": ["win32"]`); Node is used only as a thin wrapper around Python. Until `cdrdsave@0.2.2` is
-published to the npm registry (publication attempt requires the owner's browser/OTP confirmation), `cdrdsave update` on an npm-installed
-copy reports `E404`; git-checkout installs (`cdrDSave.exe`) update from GitHub now. `cdrdsave update --check` prints the result and exits
-with code 0 (up to date), 10 (update available) or 1 (error/unavailable).
+The npm package is Windows-only (`"os": ["win32"]`); Node.js 18+ is used only as a thin wrapper around Python. `cdrdsave update`
+works for both channels: a git checkout fast-forwards from public GitHub, and a global npm install updates via
+`npm install -g cdrdsave@latest`. `cdrdsave update --check` prints the result and exits with code 0 (up to date), 10 (update available)
+or 1 (error/unavailable).
 
 ### Option C — run the scripts directly without npm
 
@@ -141,9 +141,8 @@ The updater (`src/cdrdsave_update.py`) has a dark Tk dialog and CLI modes. Open 
 | Portable/manual copy | — | Shows the GitHub Releases URL; automatic update is not available |
 
 Network access happens **only** when you click the updater/check or run an update command; there is no background polling or telemetry.
-git and npm use their own existing authentication; the updater never reads, stores, or prints tokens. After an update, restart
-cdrDSave to load the new version. A GitHub token with repo access is needed for the git channel while this repository is private
-(make it public to use plain anonymous git/HTTPS). The updater refuses destructive recovery on a diverged branch.
+The repository and npm package are public, so both channels work anonymously; the updater never reads, stores, or prints tokens.
+After an update, restart cdrDSave to load the new version. The updater refuses destructive recovery on a diverged branch.
 
 ## Features
 
@@ -188,10 +187,10 @@ cdrDSave to load the new version. A GitHub token with repo access is needed for 
 - **Launcher is unsigned:** `cdrDSave.exe` is compiled locally from the included C# source; there is no code-signing certificate, so
   SmartScreen may warn if the file was downloaded from the internet. It is a launcher, not a bundled Python runtime: Python 3.10+ and
   CorelDRAW 25 are still required.
-- **Updater scope:** auto-update works for a git checkout and (after registry publication) a global npm install. A manual/portable copy only
-  gets a link; a git checkout with local changes or a diverged branch refuses to update. The git "update available → fast-forward" path is
-  verified on a local test remote; the npm registry publication is pending the owner's one-time password (EOTP), so the npm channel currently
-  returns `E404` on an npm-installed copy. Applying a future release on a real changed GitHub repository is not yet observed (UNKNOWN).
+- **Updater scope:** auto-update works for a git checkout (public GitHub) and a global npm install (`cdrdsave@0.2.2` is published;
+  `cdrdsave update --check` from the registry install reports `up_to_date`). A manual/portable copy only gets a link; a git checkout with
+  local changes or a diverged branch refuses to update. The git "update available → fast-forward" path is verified on a local test remote;
+  applying a future release on a real changed GitHub repository/npm registry is not yet observed (UNKNOWN).
 - **Not verified:** independent acceptance, Windows 10, display scaling 125–150%, and a controlled CorelDRAW failure. See
   [docs/VERIFICATION.md](docs/VERIFICATION.md).
 - **Supported app version:** CorelDRAW 2024 (v25) only. For another installed CorelDRAW version, change the `VIA_*` constants in
@@ -259,7 +258,7 @@ Plans for after December 2026 (deferred, not started yet): public GitHub/npm acc
 - **AI disclosure:** developed with **DeepSeek V4.1 Flash 1214** — see [CREDITS.md](CREDITS.md) for details and third-party credits.
 - **License:** [MIT](LICENSE).
 - **Version source of truth:** `VERSION.txt`; keep `package.json`, [CHANGELOG.md](CHANGELOG.md), `README.md`, and the version badge in sync.
-- **Status:** version **0.2.2** (2026-12-23), private repository `sunpole/cdrDSave`, branch `main`.
+- **Status:** version **0.2.2** (2026-12-23), public repository `sunpole/cdrDSave`, branch `main`; npm `cdrdsave@0.2.2` published.
 
 **Contacts:** GitHub Issues in this repository · Telegram [@SunPole](https://t.me/SunPole) · Maintainer [@sunpole](https://github.com/sunpole)
 
@@ -270,25 +269,23 @@ Plans for after December 2026 (deferred, not started yet): public GitHub/npm acc
 **Локальная Windows-утилита с тёмной Tkinter-оболочкой и терминальной командой npm: пересохраняет CDR 27+ в старые версии
 (24 / 19 / 16 / …) через установленный на том же ПК CorelDRAW 2024 (v25) — без CorelDRAW 27+.**
 
-Запускается через **`cdrDSave.exe`** (без окна консоли), из git-клона или через npm-установку
-**`npm install -g github:sunpole/cdrDSave`** (работает уже сейчас для приватного репозитория с авторизацией git; публикация
-**`cdrdsave@0.2.2`** в registry подготовлена и ждёт подтверждения одноразового пароля владельцем). Запускатор и GUI умеют
-получать обновления из GitHub (git fast-forward) или из npm (`npm install -g cdrdsave@latest` после публикации) — только по
-явному запросу, без фоновых проверок и телеметрии.
+Запускается через **`cdrDSave.exe`** (без окна консоли), из публичного git-клона или через npm-установку
+**`npm install -g cdrdsave@0.2.2`** (публичный registry; `npm install -g github:sunpole/cdrDSave` тоже работает без авторизации).
+Запускатор и GUI умеют получать обновления из публичного GitHub (git fast-forward) или npm (`npm install -g cdrdsave@latest`) —
+только по явному запросу, без фоновых проверок и телеметрии.
 
 Во временной копии CDR подменяются только маркеры версии; копия открывается в CorelDRAW 25 по COM, сохраняется штатным
 `Save As` в выбранную старую версию и повторно открывается для проверки. Оригинал не изменяется. Оболочка показывает
 детерминированный прогресс 0–100% по реальным этапам и фактическое время, хранит последние 10 открытых файлов; кнопка
 **«Обновления»** в нижней строке открывает окно обновлений.
 
-**Статус:** приватный репозиторий, версия **0.2.2**, лицензия MIT. npm-пакет `cdrdsave@0.2.2`: публикация в registry ожидает
-одноразовый пароль владельца (EOTP); `npm install -g github:sunpole/cdrDSave` проверен и установлен глобально на тестовом ПК.
-Проверки 23.12.2026: модульные тесты **10/10 PASS**; `py_compile` OK; `node --check` OK; CLI через npm-шим v27.3 → **v24** PASS
-(и v16 через Python CLI); GUI-сценарий **8 групп PASS**; запускатор `cdrDSave.exe` (GUI и `--update`) PASS; проверки обновлений
-git/GitHub и путь E404 npm до публикации PASS, git fast-forward проверен на локальном тестовом remote; npm-пакет установлен в
-чистый префикс, `cdrdsave convert` проверен. В версии 0.2.1 универсальная синяя стрелка вниз заменена на уникальную иконку cdrDSave (страница CDR с бейджем сохранения); в 0.2.2 процессам GUI и окна обновлений задаётся явный AppUserModelID, чтобы панель задач Windows показывала эту синюю иконку, а не группировала pythonw.exe под чужим закреплённым ярлыком.
-Независимая приёмка, масштаб 125–150% и контролируемый отказ CorelDRAW — **UNKNOWN**.
-Подробности — в [docs/VERIFICATION.md](docs/VERIFICATION.md).
+**Статус:** публичный репозиторий, версия **0.2.2**, лицензия MIT. npm-пакет **`cdrdsave@0.2.2` опубликован публично** (`latest` = 0.2.2,
+27 файлов, 590,4 КБ packed / 772,7 КБ unpacked, shasum `374b7badb833ee06d012268066375f6592e672c6`). Проверки 23.12.2026: модульные
+тесты **10/10 PASS**; `py_compile` OK; `node --check` OK; CLI через npm-шим v27.3 → **v24** PASS (и v16 через Python CLI); GUI-сценарий
+**8 групп PASS**; запускатор `cdrDSave.exe` (GUI и `--update`) PASS; обновления git/GitHub — `up_to_date` и локальный fast-forward PASS;
+установка из registry `npm install -g cdrdsave@0.2.2` PASS, `cdrdsave --version` → 0.2.2, `cdrdsave update --check` → npm-канал
+`up_to_date`; `npm install -g github:sunpole/cdrDSave` PASS; исправление иконки в панели задач проверено. Независимая приёмка,
+масштаб 125–150% и контролируемый отказ CorelDRAW — **UNKNOWN**. Подробности — в [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ![Интерфейс cdrDSave после сохранения CDR v27 в версию 19 через CorelDRAW 25](docs/assets/cdrdsave-overview-dark.png)
 
@@ -317,7 +314,7 @@ git/GitHub и путь E404 npm до публикации PASS, git fast-forward
 **Требования:** Windows 10/11, Python 3.10+ с Tkinter (проверено на Python 3.14.10, Tk 9.0.4), PowerShell 5.1+ или 7,
 установленный и лицензированный **CorelDRAW 2024 (v25)** с COM-регистрацией `CorelDRAW.Application.25` (проверено на 25.2.1.313).
 Для npm-обёртки/пакета — Node.js 18+ (проверено на Node 26.14.0 / npm 11.21.3), runtime-зависимостей npm нет.
-Для обновлений — доступ к приватному git-репозиторию (канал git) или к npm registry (канал npm).
+Для обновлений — публичный GitHub и публичный npm registry; особые учётные данные не нужны.
 
 **Вариант A — запускатор `cdrDSave.exe`:**
 
@@ -332,12 +329,11 @@ cd cdrDSave
 (~54 КБ), собранный из исходника; Python 3.10+ и CorelDRAW 25 всё ещё нужны. Пересборка: `.\scripts\build-launcher.ps1`.
 Другой путь ярлыка: `.\scripts\install.ps1 -ShortcutPath "$env:USERPROFILE\Desktop\cdrDSave.lnk"`.
 
-**Вариант B — npm/GitHub и терминал:**
+**Вариант B — npm и терминал:**
 
 ```powershell
-npm install -g github:sunpole/cdrDSave   # работает уже сейчас (приватный репозиторий: нужна авторизация git); проверено на ПК
-# или из локального клона: npm install -g .   (либо npm link)
-# после подтверждения одноразового пароля владельцем: npm install -g cdrdsave@0.2.2
+npm install -g cdrdsave@0.2.2
+# или с GitHub: npm install -g github:sunpole/cdrDSave
 cdrdsave                           # открыть GUI (без консоли)
 cdrdsave convert "C:\art\layout.cdr" 24 -o "C:\art\layout_v24.cdr"
 cdrdsave "C:\art\layout.cdr" 19    # сокращение для convert
@@ -347,10 +343,9 @@ cdrdsave --version
 cdrdsave --help
 ```
 
-Пакет только для Windows (`"os": ["win32"]`). Пока `cdrdsave@0.2.2` не опубликован в npm registry (попытка публикации требует
-подтверждения одноразового пароля/браузера владельцем), `cdrdsave update` у npm-копии сообщает `E404`; установка из git-клона
-(`cdrDSave.exe`) обновляется из GitHub уже сейчас. `cdrdsave update --check` выходит с кодом 0 (актуально), 10 (есть обновление)
-или 1 (ошибка/недоступно).
+Пакет только для Windows (`"os": ["win32"]`); Node.js 18+ используется только как тонкая обёртка вокруг Python. `cdrdsave update`
+работает для обоих каналов: git-клон обновляется fast-forward из публичного GitHub, глобальная npm-установка —
+`npm install -g cdrdsave@latest`. `cdrdsave update --check` выходит с кодом 0 (актуально), 10 (есть обновление) или 1 (ошибка/недоступно).
 
 **Вариант C — напрямую Python:**
 
@@ -382,9 +377,8 @@ python src\cdrdsave_update.py --apply
 | Локальная/переносимая копия | — | Показывает ссылку на GitHub Releases; автообновление недоступно |
 
 Сеть используется **только** при нажатии «Обновления»/«Проверить» или запуске команды обновления; фоновых опросов и телеметрии нет.
-git и npm используют собственную авторизацию; модуль не читает, не хранит и не печатает токены. После обновления перезапустите
-cdrDSave. Для канала git к приватному репозиторию нужны учётные данные git (или сделайте репозиторий публичным). При разошедшейся
-ветке обновление не пытается ничего перезаписывать силой.
+Репозиторий и npm-пакет публичные, поэтому оба канала работают анонимно; модуль не читает, не хранит и не печатает токены.
+После обновления перезапустите cdrDSave. При разошедшейся ветке обновление не пытается перезаписывать историю силой.
 
 ## Возможности
 
@@ -428,11 +422,11 @@ cdrDSave. Для канала git к приватному репозиторию
   внедрённые объекты в этой версии не проверялись.
 - **Запускатор не подписан:** `cdrDSave.exe` собран локально из приложенного C#-исходника; сертификата подписи нет, поэтому SmartScreen
   может предупредить, если файл скачан из интернета. Это запускатор, а не встроенный Python: Python 3.10+ и CorelDRAW 25 всё ещё нужны.
-- **Область обновлений:** автообновление работает для git-клона и (после публикации в registry) глобальной установки npm. Переносимая
-  копия получает только ссылку; git-клон с локальными изменениями или разошедшейся веткой обновляться отказывается. Путь «есть
-  обновление → fast-forward» проверен для git через локальный тестовый remote; публикация npm ожидает одноразовый пароль владельца (EOTP),
-  поэтому npm-канал у npm-установки сейчас возвращает `E404`. Применение будущего релиза на реальном изменённом GitHub-репозитории пока
-  не наблюдалось (UNKNOWN).
+- **Область обновлений:** автообновление работает для git-клона (публичный GitHub) и глобальной npm-установки (`cdrdsave@0.2.2`
+  опубликован; `cdrdsave update --check` из registry-установки сообщает `up_to_date`). Переносимая копия получает только ссылку;
+  git-клон с локальными изменениями или разошедшейся веткой обновляться отказывается. Путь «есть обновление → fast-forward» проверен
+  для git через локальный тестовый remote; применение будущего релиза на реальном изменённом GitHub-репозитории/npm registry пока не
+  наблюдалось (UNKNOWN).
 - **Не проверено:** независимая приёмка, Windows 10, масштаб 125–150%, контролируемый отказ CorelDRAW — см. [docs/VERIFICATION.md](docs/VERIFICATION.md).
 - **Поддерживаемая версия приложения:** только CorelDRAW 2024 (v25). Для другой версии нужно изменить константы `VIA_*` в
   `src/cdrdsave.py`, проверить `POWERSHELL_SCRIPT` и повторить тесты. Во время пересохранения в CorelDRAW не должно быть модальных окон
@@ -499,6 +493,6 @@ GitHub Actions намеренно не используются — провер
 - **ИИ-ассистент:** проект разработан с помощью **DeepSeek V4.1 Flash 1214** — подробности и сторонние компоненты в [CREDITS.md](CREDITS.md).
 - **Лицензия:** [MIT](LICENSE).
 - **Источник истины версии:** `VERSION.txt`; синхронизируйте `package.json`, [CHANGELOG.md](CHANGELOG.md), `README.md` и бейдж версии.
-- **Статус:** версия **0.2.2** (23.12.2026), приватный репозиторий `sunpole/cdrDSave`, ветка `main`.
+- **Статус:** версия **0.2.2** (23.12.2026), публичный репозиторий `sunpole/cdrDSave`, ветка `main`; npm `cdrdsave@0.2.2` опубликован.
 
 **Контакты:** GitHub Issues этого репозитория · Telegram [@SunPole](https://t.me/SunPole) · Владелец [@sunpole](https://github.com/sunpole)

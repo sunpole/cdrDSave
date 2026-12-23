@@ -4,20 +4,27 @@
 
 ## 0.2.2 — 2026-12-23
 
+### Публикация (23.12.2026)
+
+- **Репозиторий `sunpole/cdrDSave` переведён в PUBLIC** после аудита: токенов/секретов в отслеживаемых файлах не найдено, личные пути в документации заменены на `%USERPROFILE%` / `C:\Tools\063_cdrDSave` / `<temp>`; анонимный `git ls-remote https://github.com/sunpole/cdrDSave.git` PASS; включено GitHub private vulnerability reporting.
+- **npm `cdrdsave@0.2.2` опубликован** (web-auth/OTP через видимое окно PowerShell: `npm login --auth-type=web` + `npm publish --access public`): `latest` = 0.2.2, 27 файлов, 590,4 КБ packed / 772,7 КБ unpacked, shasum `374b7badb833ee06d012268066375f6592e672c6`. Registry при первой публикации создал служебный stub `0.0.0-stage` (не является рабочей версией; `latest` = 0.2.2).
+- **Проверено из registry:** `npm install -g cdrdsave@0.2.2` — PASS (глобально в `%USERPROFILE%\AppData\Roaming\npm`), `cdrdsave --version` → `cdrDSave 0.2.2`, `cdrdsave update --check` → канал npm, `up_to_date` 0.2.2 (код 0).
+- **Публичный доступ:** GitHub repo PUBLIC (`isPrivate=false`, анонимный GitHub API 200); npm-пакет публичный. Секреты не затрагивались.
+
 ### Исправлено
 
 - **Панель задач Windows показывала чужую розовую иконку (play-кнопка).** Причина: у процесса `pythonw.exe` не было явного AppUserModelID, и Windows группировала окно cdrDSave под сторонним закреплённым ярлыком (в панели задач была видна розовая иконка, хотя в заголовке и ресурсе exe уже была новая синяя иконка CDR).
 - **Исправление:** перед созданием `tk.Tk()` вызывается `SetCurrentProcessExplicitAppUserModelID("Sunpole.cdrDSave")` в `gui/cdrdsave_gui.pyw`; для окна обновлений — `"Sunpole.cdrDSave.Updater"` в `src/cdrdsave_update.py`.
 - **Проверено:** в панели задач GUI и окно обновлений теперь показываются отдельными кнопками с синей иконкой cdrDSave (страница CDR + бейдж сохранения); активная подложка/индикатор — под ними, розовая иконка больше не используется.
 - **Планы:** добавлен `docs/ROADMAP.md` — отложенный план (не декабрь 2026): открытый доступ для всех (публичные GitHub/npm), поддержка любой установленной версии CorelDRAW, единый централизованный установщик «сначала зависимости, потом клиент», winget/автономный клиент; ссылка добавлена в README (EN/RU), `AGENTS.md`, `CONTINUE_HERE.md`.
-- Версия **0.2.2** в `VERSION.txt`, `package.json`, README, бейджах и шаблоне issue; npm-пакет `cdrdsave@0.2.2` подготовлен, публикация по-прежнему ждёт подтверждения OTP владельцем (EOTP).
+- Версия **0.2.2** в `VERSION.txt`, `package.json`, README, бейджах и шаблоне issue; npm-пакет `cdrdsave@0.2.2` опубликован 23.12.2026 (см. раздел «Публикация» ниже).
 
 ### Проверки
 
 - `python -m unittest discover -s tests -v` — **10/10 PASS**; `python -m py_compile src\cdrdsave.py src\cdrdsave_update.py gui\cdrdsave_gui.pyw` — OK; `node --check bin\cdrdsave.mjs` — OK.
 - Панель задач (снимок `Shell_TrayWnd`): процесс `pythonw.exe gui\cdrdsave_gui.pyw` → отдельная синяя иконка CDR, активный индикатор под ней; `cdrDSave.exe --update` → отдельная синяя иконка окна обновлений. `cdrDSave.exe` не менялся (53 760 Б, SHA-256 `6015FC82…A48691`).
-- `npm pack --dry-run` — 27 файлов; `npm install -g github:sunpole/cdrDSave` обновлён до 0.2.2 после push; npm-канал до публикации — E404; git-клон — `up_to_date` 0.2.2.
-- GitHub Actions не используются; секреты не затрагивались. Ограничения 0.2.0/0.2.1 остаются в силе; независимая приёмка, Windows 10, масштаб 125–150%, контролируемый отказ CorelDRAW и публикация npm (EOTP) — UNKNOWN.
+- `npm pack --dry-run` — 27 файлов; `npm install -g github:sunpole/cdrDSave` обновлён до 0.2.2 после push; npm-канал после публикации — `up_to_date` 0.2.2; git-клон — `up_to_date` 0.2.2.
+- GitHub Actions не используются; секреты не затрагивались. Ограничения 0.2.0/0.2.1 остаются в силе; независимая приёмка, Windows 10, масштаб 125–150% и контролируемый отказ CorelDRAW — UNKNOWN.
 
 ## 0.2.1 — 2026-12-23
 
