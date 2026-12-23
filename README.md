@@ -65,6 +65,7 @@ See [docs/VERIFICATION.md](docs/VERIFICATION.md).
   (tested with CorelDRAW 2024 25.2.1.313).
 - For the npm wrapper/package only: Node.js 18+ (tested on Node 26.14.0 / npm 11.21.3). No runtime npm dependencies.
 - For updates: public GitHub and the public npm registry; no special credentials or tokens are needed.
+- **From scratch with dependency checks and troubleshooting:** see [docs/INSTALL.md](docs/INSTALL.md).
 
 ### Option A — launcher `cdrDSave.exe` (recommended on Windows)
 
@@ -225,6 +226,9 @@ The GUI and engine were additionally verified visually and with an 8-group scena
 and the npm package was installed into a clean prefix and used from its shim; details and evidence are in
 [docs/VERIFICATION.md](docs/VERIFICATION.md). GitHub Actions are intentionally not used; run checks locally.
 
+**Contributing / collaboration:** start with [docs/INSTALL.md](docs/INSTALL.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md); release steps are in [PUBLISHING.md](PUBLISHING.md), media notes in [docs/MEDIA.md](docs/MEDIA.md).
+Issues and pull requests are welcome; labels `good first issue` and `help wanted` mark beginner-friendly tasks.
+
 ## Project layout
 
 The root stays clean: the only executable is the launcher, while every script lives deeper in its own folder.
@@ -243,6 +247,10 @@ The root stays clean: the only executable is the launcher, while every script li
 | `tests/test_cdrdsave.py` | 10 unit tests on synthetic RIFF/ZIP data + updater helpers (no CorelDRAW, no network) |
 | `docs/VERIFICATION.md` | Verification record: what was checked, limits, how to repeat |
 | `docs/ROADMAP.md` | Deferred plans (not December 2026): public access, any CorelDRAW version, unified dependencies-first installer; open questions |
+| `docs/INSTALL.md` | Step-by-step installation from scratch: dependencies, checks, launcher/npm/source, updates, troubleshooting |
+| `docs/ARCHITECTURE.md` | Contributor guide: code map, conversion data flow, GUI/AUMID, updater, launcher, npm wrapper, tests |
+| `docs/MEDIA.md` | Screenshots/social preview assets, how they were captured, updating and alt text |
+| `PUBLISHING.md` | Release/publication checklist: version sync, checks, tag/Release, npm publish web-auth/OTP, verification |
 | `docs/assets/` | GUI screenshots (`cdrdsave-overview-dark.png`, `cdrdsave-ready-dark.png`) and social preview (`cdrdsave-social.png`) |
 | `.github/` | Issue forms and pull request template |
 | `README.md`, `CHANGELOG.md`, `VERSION.txt`, `LICENSE`, `CREDITS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | Documentation and project policies |
@@ -254,6 +262,7 @@ Plans for after December 2026 (deferred, not started yet): public GitHub/npm acc
 ## Contributing, credits, license
 
 - **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md); bugs and ideas via GitHub Issues. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Collaboration:** the repository is public and open for contributors; read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), pick an issue labeled `good first issue` or `help wanted`, or open a bug/feature issue. Never post secrets or confidential CDR files.
 - **Security:** see [SECURITY.md](SECURITY.md) for the local-only surface, updater network scope, and private reporting.
 - **AI disclosure:** developed with **DeepSeek V4.1 Flash 1214** — see [CREDITS.md](CREDITS.md) for details and third-party credits.
 - **License:** [MIT](LICENSE).
@@ -315,6 +324,7 @@ Plans for after December 2026 (deferred, not started yet): public GitHub/npm acc
 установленный и лицензированный **CorelDRAW 2024 (v25)** с COM-регистрацией `CorelDRAW.Application.25` (проверено на 25.2.1.313).
 Для npm-обёртки/пакета — Node.js 18+ (проверено на Node 26.14.0 / npm 11.21.3), runtime-зависимостей npm нет.
 Для обновлений — публичный GitHub и публичный npm registry; особые учётные данные не нужны.
+- **Установка с нуля, зависимости и решение проблем:** см. [docs/INSTALL.md](docs/INSTALL.md).
 
 **Вариант A — запускатор `cdrDSave.exe`:**
 
@@ -460,6 +470,9 @@ pythonw gui\cdrdsave_gui.pyw
 установленный в чистый префикс и вызванный через шим; доказательства и инструкции — в [docs/VERIFICATION.md](docs/VERIFICATION.md).
 GitHub Actions намеренно не используются — проверки запускаются локально.
 
+**Участие и совместная работа:** начните с [docs/INSTALL.md](docs/INSTALL.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md); релиз — [PUBLISHING.md](PUBLISHING.md), медиа — [docs/MEDIA.md](docs/MEDIA.md).
+Issues и pull request'ы приветствуются; метки `good first issue` и `help wanted` отмечают задачи для новичков.
+
 ## Структура проекта
 
 В корне остаётся только запускатор; все скрипты — глубже в своих папках.
@@ -478,6 +491,10 @@ GitHub Actions намеренно не используются — провер
 | `tests/test_cdrdsave.py` | 10 модульных тестов на синтетических RIFF/ZIP-данных и помощниках обновлений (без CorelDRAW и сети) |
 | `docs/VERIFICATION.md` | Запись о проверках: что проверено, ограничения, как повторить |
 | `docs/ROADMAP.md` | Отложенные планы (не декабрь 2026): открытый доступ, любая версия CorelDRAW, единый установщик «сначала зависимости, потом клиент»; открытые вопросы |
+| `docs/INSTALL.md` | Пошаговая установка с нуля: зависимости, проверки, exe/npm/исходники, обновления, ошибки |
+| `docs/ARCHITECTURE.md` | Гид контрибьютора: карта кода, поток конвертации, GUI/AUMID, updater, лаунчер, npm-обёртка, тесты |
+| `docs/MEDIA.md` | Скриншоты/social preview, как сняты, обновление и alt-тексты |
+| `PUBLISHING.md` | Чек-лист релиза/публикации: версии, проверки, тег/Release, npm publish web-auth/OTP, проверка |
 | `docs/assets/` | Скриншоты GUI (`cdrdsave-overview-dark.png`, `cdrdsave-ready-dark.png`) и социальный превью (`cdrdsave-social.png`) |
 | `.github/` | Формы issue и шаблон pull request |
 | `README.md`, `CHANGELOG.md`, `VERSION.txt`, `LICENSE`, `CREDITS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | Документация и правила проекта |
@@ -489,6 +506,7 @@ GitHub Actions намеренно не используются — провер
 ## Участие, авторство, лицензия
 
 - **Участие:** см. [CONTRIBUTING.md](CONTRIBUTING.md); об ошибках и идеях — через GitHub Issues. Соблюдайте [Кодекс поведения](CODE_OF_CONDUCT.md).
+- **Совместная работа:** репозиторий публичный и открыт для контрибьюторов; прочитайте [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), возьмите задачу с меткой `good first issue` или `help wanted` либо создайте issue. Не публикуйте секреты и конфиденциальные CDR-файлы.
 - **Безопасность:** [SECURITY.md](SECURITY.md) — локальная поверхность, сеть обновлений и приватный порядок сообщения об уязвимостях.
 - **ИИ-ассистент:** проект разработан с помощью **DeepSeek V4.1 Flash 1214** — подробности и сторонние компоненты в [CREDITS.md](CREDITS.md).
 - **Лицензия:** [MIT](LICENSE).
@@ -496,3 +514,12 @@ GitHub Actions намеренно не используются — провер
 - **Статус:** версия **0.2.2** (23.12.2026), публичный репозиторий `sunpole/cdrDSave`, ветка `main`; npm `cdrdsave@0.2.2` опубликован.
 
 **Контакты:** GitHub Issues этого репозитория · Telegram [@SunPole](https://t.me/SunPole) · Владелец [@sunpole](https://github.com/sunpole)
+
+## Другие проекты sunpole
+
+| Проект | Что делает |
+|---|---|
+| [Model Health](https://github.com/sunpole/opencode-model-health) | Здоровье, цены и доступность моделей в боковой панели OpenCode Desktop |
+| [Go Usage Pin](https://github.com/sunpole/opencode-go-usage-pin) | Закреплённые лимиты OpenCode Go (5 ч / неделя / месяц) с точными алертами |
+| [AB Lab](https://github.com/sunpole/opencode-ab-lab) | A/B-замер плагинов оптимизации OpenCode на реальных проектах |
+| [Prompt Fixer](https://github.com/sunpole/opencode-prompt-fixer) | Проверка русских промптов (опечатки, раскладка, пунктуация) перед отправкой |
